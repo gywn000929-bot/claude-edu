@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude 교육 강사용 (진행안·강의 노트 합본)</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Claude·Microsoft 365 60분 실습 강의의 강사용 페이지로, 진행안과 강의 노트를 하나로 합친 것입니다. 시간표와 타이머, 실습별 진행 방법, 장별 설명 대본, 예상 질문과 답, 설명 연습 카드 20장, 틀리기 쉬운 표현 고치기, 준비 체크리스트가 있습니다. 교육생용 자습 매뉴얼은 별도 공개 링크입니다.">
+<style>
+@import url("https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css");
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --navy:#1B3A6B; --navy2:#2E5C8A; --navy3:#4A7AAD; --navy4:#7EB3E8;
+    --light:#EEF3FA; --accent:#D4E4F7; --white:#fff;
+    --text:#141414; --gray:#414951; --lightgray:#f5f7fa;
+    --border:#D0DFF0; --green:#2E7D32; --greenbg:#E8F5E9; --amber:#E65100;
+    --red:#C62828; --redbg:#FDECEC;
+    --tip:#FFF8E1; --tipborder:#F9A825;
+    --warn:#FFF3E0; --warnborder:#E65100;
+    --font:'Aptos','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Segoe UI',Roboto,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Noto Sans CJK KR',sans-serif;
+  }
+  body { font-family:var(--font); background:var(--lightgray); color:var(--text); display:flex; min-height:100vh; letter-spacing:-0.01em; font-size:16px; font-weight:500; word-break:keep-all; }
+  button,summary,label{font-weight:600}
+  :focus-visible{outline:3px solid #265c47;outline-offset:3px}
+
+  /* ── SIDEBAR ── */
+  #sidebar { width:272px; min-height:100vh; background:linear-gradient(180deg,#16315C,#1B3A6B); display:flex; flex-direction:column; position:fixed; left:0; top:0; bottom:0; z-index:100; }
+  #sidebar-header { padding:22px 18px 16px; border-bottom:1px solid rgba(255,255,255,.13); }
+  #sidebar-header .brand { color:#eef3fa; font-size:13px; letter-spacing:1px; }
+  #sidebar-header h2 { color:#fff; font-size:15px; margin-top:5px; line-height:1.4; font-weight:700; }
+  #sidebar-header .badge { display:inline-block; background:var(--navy3); color:#fff; font-size:12px; padding:2px 9px; border-radius:10px; margin-top:8px; }
+  #nav { flex:1; overflow-y:auto; padding:10px 0 20px; }
+  #nav::-webkit-scrollbar { width:6px; }
+  #nav::-webkit-scrollbar-thumb { background:rgba(255,255,255,.18); border-radius:3px; }
+  .nav-section { padding:14px 18px 5px; color:#f1f5fb; font-size:12px; letter-spacing:1px; font-weight:700; }
+  .nav-item { display:flex; align-items:center; gap:10px; padding:9px 18px; cursor:pointer; color:#f1f5fb; font-size:15px; transition:all .15s; border-left:3px solid transparent; }
+  .nav-item:hover { background:rgba(255,255,255,.07); color:#fff; }
+  .nav-item.active { background:rgba(255,255,255,.12); color:#fff; border-left-color:var(--navy4); font-weight:600; }
+  .nav-item.hide { display:none; }
+  .nav-item .icon { font-size:15px; width:20px; text-align:center; flex-shrink:0; }
+  .nav-item .num { margin-left:auto; background:rgba(255,255,255,.14); color:#f1f5fb; font-size:12px; padding:1px 6px; border-radius:8px; }
+  .nav-item .seen { margin-left:auto; color:var(--navy4); font-size:13px; }
+
+  /* ── MAIN ── */
+  #main { margin-left:272px; flex:1; min-height:100vh; min-width:0; }
+  #topbar { background:var(--white); border-bottom:1px solid var(--border); padding:0 32px; height:60px; display:flex; align-items:center; gap:16px; position:sticky; top:0; z-index:50; box-shadow:0 1px 4px rgba(0,0,0,.03); }
+  #menu-btn { display:none; background:var(--navy); color:#fff; border:none; border-radius:8px; padding:7px 12px; font-family:inherit; font-size:14px; cursor:pointer; }
+  #topbar h1 { font-size:17px; font-weight:700; color:var(--navy); flex:1; }
+  #search-wrap { position:relative; }
+  #search { border:1px solid var(--border); border-radius:20px; padding:7px 14px 7px 36px; font-size:15px; width:230px; outline:none; font-family:inherit; background:var(--lightgray); }
+  #search:focus { border-color:var(--navy3); background:#fff; }
+  #search-icon { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--gray); font-size:16px; }
+  .progress-bar { width:110px; height:6px; background:var(--border); border-radius:3px; overflow:hidden; }
+  .progress-fill { height:100%; background:linear-gradient(90deg,var(--navy2),var(--navy4)); border-radius:3px; transition:width .4s; }
+  .progress-label { font-size:13px; color:var(--gray); white-space:nowrap; }
+
+  #content { padding:32px; max-width:960px; }
+  .page { display:none; }
+  .page.active { display:block; animation:fadeIn .22s; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(7px)} to{opacity:1;transform:none} }
+  @media(prefers-reduced-motion:reduce){ .page.active{animation:none} *{transition:none!important} }
+
+  .hero { background:linear-gradient(135deg,var(--navy),var(--navy2)); border-radius:16px; padding:36px; color:#fff; margin-bottom:26px; position:relative; overflow:hidden; }
+  .hero .he { position:absolute; right:28px; top:50%; transform:translateY(-50%); font-size:74px; opacity:.13; }
+  .hero .chapter-label { font-size:13px; letter-spacing:1.2px; opacity:.9; }
+  .hero h2 { font-size:25px; margin:8px 0 10px; line-height:1.25; }
+  .hero p { font-size:16px; line-height:1.6; max-width:600px; }
+
+  .path-tag { display:inline-flex; align-items:center; gap:5px; background:var(--accent); border:1px solid var(--border); border-radius:7px; padding:5px 12px; font-size:14px; color:var(--navy); margin-top:4px; font-weight:600; flex-wrap:wrap; }
+  .arrow { color:var(--navy3); font-weight:700; }
+
+  .steps { display:flex; flex-direction:column; margin:22px 0; }
+  .step { display:flex; position:relative; }
+  .step-left { display:flex; flex-direction:column; align-items:center; width:44px; flex-shrink:0; }
+  .step-num { width:36px; height:36px; border-radius:50%; background:var(--navy2); color:#fff; font-size:16px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; z-index:1; }
+  .step-line { width:2px; background:var(--border); flex:1; margin:0 auto; min-height:24px; }
+  .step:last-child .step-line { display:none; }
+  .step-body { flex:1; min-width:0; background:var(--white); border:1px solid var(--border); border-radius:12px; padding:16px 20px; margin-bottom:14px; margin-left:8px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  .step-body h4 { font-size:16px; font-weight:700; color:var(--navy); margin-bottom:7px; }
+  .step-body p { font-size:15px; color:var(--gray); line-height:1.65; }
+  .tip, .warn, .note { border-radius:6px; padding:10px 14px; margin-top:10px; font-size:14.5px; line-height:1.65; }
+  .tip { background:var(--tip); border-left:3px solid var(--tipborder); color:#4a4a4a; }
+  .warn { background:var(--warn); border-left:3px solid var(--warnborder); color:#4a4a4a; }
+  .note { background:var(--greenbg); border-left:3px solid var(--green); color:#2f402f; }
+  .sub-steps { margin-top:10px; display:flex; flex-direction:column; gap:7px; }
+  .sub-step { display:flex; gap:10px; align-items:flex-start; font-size:15px; color:#333; line-height:1.55; }
+  .sub-step .dot { width:6px; height:6px; border-radius:50%; background:var(--navy3); flex-shrink:0; margin-top:8px; }
+
+  .io-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin:18px 0; }
+  .io-grid.two { grid-template-columns:1fr 1fr; }
+  .io-box { background:var(--white); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .io-box .io-head { font-size:14px; font-weight:700; margin-bottom:8px; display:flex; align-items:center; gap:5px; }
+  .io-box.in .io-head { color:var(--navy2); }
+  .io-box.out .io-head { color:var(--green); }
+  .io-box.tool .io-head { color:var(--amber); }
+  .io-box.no .io-head { color:var(--red); }
+  .io-box.ok { background:#F6FBF6; border-color:#cfe6d0; }
+  .io-box.no { background:#FFF8F8; border-color:#f1d0d0; }
+  .io-box ul { list-style:none; }
+  .io-box li { font-size:15px; color:#333; line-height:1.7; padding-left:14px; position:relative; }
+  .io-box li::before { content:'·'; position:absolute; left:2px; color:var(--navy3); font-weight:700; }
+
+  .card-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:20px 0; }
+  .card { background:var(--white); border:1px solid var(--border); border-radius:12px; padding:18px 20px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  .card h4 { font-size:15.5px; font-weight:700; color:var(--navy); margin-bottom:9px; display:flex; align-items:center; gap:6px; }
+  .card p, .card li { font-size:15px; color:var(--gray); line-height:1.7; }
+  .card ul { padding-left:16px; }
+
+  .tbl-wrap { overflow-x:auto; margin:16px 0; border-radius:10px; border:1px solid var(--border); }
+  table { width:100%; border-collapse:collapse; font-size:15px; background:var(--white); }
+  th { background:var(--navy2); color:#fff; padding:10px 14px; text-align:left; font-weight:600; font-size:14px; white-space:nowrap; }
+  td { padding:9px 14px; border-bottom:1px solid var(--border); color:var(--text); vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  tbody tr:hover td { background:var(--light); }
+  .code-chip { display:inline-block; background:var(--accent); color:var(--navy); border-radius:4px; padding:1px 7px; font-size:13px; font-weight:700; white-space:nowrap; }
+  .yes { color:var(--green); font-weight:700; } .nope { color:var(--red); font-weight:700; }
+
+  .home-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-top:18px; }
+  .home-card { background:var(--white); border:1px solid var(--border); border-radius:14px; padding:18px 20px; cursor:pointer; transition:all .2s; box-shadow:0 1px 3px rgba(0,0,0,.05); text-align:left; font-family:inherit; }
+  .home-card:hover { border-color:var(--navy3); box-shadow:0 6px 18px rgba(27,58,107,.13); transform:translateY(-2px); }
+  .home-card .icon2 { font-size:26px; margin-bottom:9px; }
+  .home-card h3 { font-size:16px; font-weight:700; color:var(--navy); margin-bottom:5px; }
+  .home-card p { font-size:14px; color:var(--gray); line-height:1.5; font-weight:500; }
+  .home-card .tag { display:inline-block; background:var(--accent); color:var(--navy2); font-size:12px; padding:2px 8px; border-radius:8px; margin-top:8px; }
+
+  .section-title { font-size:18px; font-weight:700; color:var(--navy); margin-bottom:6px; margin-top:4px; }
+  .section-sub { font-size:15px; color:var(--gray); margin-bottom:18px; }
+  .divider { height:1px; background:var(--border); margin:26px 0; }
+
+  .gloss-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0; }
+  .gloss { background:var(--white); border:1px solid var(--border); border-radius:8px; padding:11px 15px; }
+  .gloss b { color:var(--navy); font-size:15px; }
+  .gloss span { display:block; font-size:14.5px; color:var(--gray); margin-top:3px; line-height:1.55; }
+
+  /* prompt card (email-card 형식) */
+  .email-card { background:var(--white); border:1px solid var(--border); border-radius:12px; overflow:hidden; margin:14px 0; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  .email-head { background:var(--light); padding:11px 18px; font-size:15px; font-weight:700; color:var(--navy); border-bottom:1px solid var(--border); display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+  .email-head .copy { margin-left:auto; }
+  .email-body { padding:16px 20px; font-size:15.5px; color:#222; line-height:1.8; white-space:pre-line; }
+  .copy { background:var(--navy2); color:#fff; border:none; border-radius:8px; padding:6px 14px; font-family:inherit; font-size:14px; cursor:pointer; min-height:34px; }
+  .copy:hover { background:var(--navy); }
+  .copy.done { background:var(--green); }
+
+  .filter-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .filter-btn { padding:7px 16px; border-radius:16px; border:1px solid var(--border); background:#fff; font-size:14px; cursor:pointer; color:var(--gray); transition:all .15s; font-family:inherit; }
+  .filter-btn.active, .filter-btn:hover { background:var(--navy2); color:#fff; border-color:var(--navy2); }
+
+  /* checklist */
+  .check-day { display:flex; gap:14px; background:var(--white); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:12px; box-shadow:0 1px 3px rgba(0,0,0,.05); align-items:flex-start; }
+  .check-day .day-badge { background:var(--navy); color:#fff; border-radius:9px; padding:8px 12px; font-size:15px; font-weight:700; min-width:72px; text-align:center; flex-shrink:0; }
+  .check-day .day-body { flex:1; min-width:0; }
+  .check-day .ci { display:flex; align-items:center; gap:9px; font-size:15px; color:#333; padding:5px 0; cursor:pointer; }
+  .check-day .ci input { width:17px; height:17px; accent-color:var(--navy2); cursor:pointer; flex-shrink:0; }
+
+  /* builder */
+  .builder { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0; }
+  .bfield label { display:block; font-size:14px; color:var(--navy2); margin-bottom:5px; }
+  .bfield input { width:100%; border:1px solid var(--border); border-radius:8px; padding:10px 12px; font-size:16px; font-family:inherit; outline:none; background:#fff; }
+  .bfield input:focus { border-color:var(--navy3); }
+  .bout { background:var(--light); border:1.5px solid var(--navy3); border-radius:12px; padding:16px 20px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .bout span { flex:1; min-width:200px; font-size:17px; font-weight:700; color:var(--navy); }
+
+  /* ── 실습모드: Claude 채팅 시뮬레이터 ── */
+  .sim-tabs { display:flex; gap:6px; margin:4px 0 14px; flex-wrap:wrap; }
+  .sim-tab { padding:9px 18px; border-radius:9px 9px 0 0; border:1px solid var(--border); border-bottom:none; background:var(--lightgray); font-size:15px; cursor:pointer; color:var(--gray); font-weight:700; font-family:inherit; }
+  .sim-tab.active { background:var(--navy2); color:#fff; border-color:var(--navy2); }
+  .sim-guide { background:#E8F1FC; border:1px solid var(--navy4); border-radius:9px; padding:12px 16px; font-size:15px; color:var(--navy); line-height:1.6; margin-bottom:14px; }
+  .sim-guide .gnum { display:inline-block; background:var(--navy2); color:#fff; width:20px; height:20px; line-height:20px; text-align:center; border-radius:50%; font-size:13px; margin-right:5px; }
+  .chat { border:1px solid #d9d4c7; border-radius:14px; overflow:hidden; background:#faf9f5; box-shadow:0 6px 24px rgba(0,0,0,.10); max-width:820px; }
+  .chat-top { background:#f0eee6; border-bottom:1px solid #e2ddd0; padding:10px 16px; display:flex; align-items:center; gap:10px; font-size:14px; color:#3d3929; }
+  .chat-top .dotc { width:22px; height:22px; border-radius:6px; background:#D97757; color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; }
+  .chat-top .conn { margin-left:auto; font-size:12.5px; background:#fff; border:1px solid #e2ddd0; padding:3px 10px; border-radius:12px; }
+  .chat-top .conn.on { color:var(--green); border-color:#cfe6d0; }
+  .chat-top .conn.off { color:var(--red); border-color:#f1d0d0; }
+  .chat-body { padding:18px; min-height:280px; display:flex; flex-direction:column; gap:12px; }
+  .msg-u { align-self:flex-end; background:#e9e5da; color:#2b2a26; padding:10px 14px; border-radius:14px 14px 4px 14px; max-width:85%; font-size:15px; line-height:1.6; }
+  .msg-c { align-self:flex-start; max-width:100%; font-size:15px; line-height:1.7; color:#2b2a26; }
+  .tool-chip { display:inline-flex; align-items:center; gap:7px; background:#fff; border:1px solid #e2ddd0; border-radius:8px; padding:6px 11px; font-size:13.5px; color:#5c5849; margin-bottom:8px; }
+  .tool-chip .spin { width:12px; height:12px; border:2px solid #d9d4c7; border-top-color:#D97757; border-radius:50%; animation:spin .8s linear infinite; }
+  .tool-chip .ok { color:var(--green); font-weight:800; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @media(prefers-reduced-motion:reduce){ .tool-chip .spin{animation:none} }
+  .msg-c table { font-size:14px; margin-top:6px; border:1px solid #e2ddd0; }
+  .msg-c th { background:#5c5849; }
+  .approve { background:#fff; border:1.5px solid #D97757; border-radius:10px; padding:12px 14px; margin-top:8px; }
+  .approve b { color:#a2502f; }
+  .approve .btns { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .chat-input { border-top:1px solid #e2ddd0; background:#fff; padding:12px; display:flex; gap:8px; align-items:center; }
+  .chat-input .box { flex:1; min-width:0; border:1px solid #e2ddd0; border-radius:10px; padding:10px 12px; font-size:15px; color:#2b2a26; background:#faf9f5; min-height:44px; display:flex; align-items:center; }
+  .chat-input .box.empty { color:#8a8574; }
+  .sbtn { background:#D97757; color:#fff; border:none; border-radius:10px; padding:0 16px; min-height:44px; font-family:inherit; font-size:15px; cursor:pointer; }
+  .sbtn:disabled { background:#d9d4c7; cursor:not-allowed; }
+  .sbtn.hot { box-shadow:0 0 0 3px rgba(217,119,87,.35); }
+  .gbtn { background:#fff; color:#3d3929; border:1px solid #d9d4c7; border-radius:9px; padding:0 14px; min-height:40px; font-family:inherit; font-size:14.5px; cursor:pointer; }
+  .gbtn.pri { background:#3d3929; color:#fff; border-color:#3d3929; }
+  .sim-done { background:var(--greenbg); border:1px solid var(--green); border-radius:9px; padding:14px 18px; margin-top:14px; font-size:15px; color:#2a4a2a; line-height:1.6; }
+  .sim-done b { color:var(--green); }
+  .sim-reset { margin-top:14px; }
+
+  /* 설정 화면 mock */
+  .setwin { border:1px solid #d9d4c7; border-radius:12px; background:#fff; overflow:hidden; max-width:720px; box-shadow:0 3px 12px rgba(0,0,0,.08); margin:16px 0; }
+  .setwin-top { background:#f0eee6; padding:9px 14px; font-size:14px; font-weight:700; color:#3d3929; border-bottom:1px solid #e2ddd0; }
+  .setrow { display:flex; align-items:center; gap:12px; padding:14px 16px; border-bottom:1px solid #f0eee6; flex-wrap:wrap; }
+  .setrow:last-child { border-bottom:none; }
+  .setrow .lg { width:34px; height:34px; border-radius:8px; background:var(--light); display:flex; align-items:center; justify-content:center; font-size:17px; flex-shrink:0; }
+  .setrow .nm { flex:1; min-width:140px; font-size:15px; color:#2b2a26; }
+  .setrow .nm small { display:block; color:#6b6757; font-size:13px; font-weight:500; }
+
+  @media(max-width:760px){
+    #sidebar{width:272px;transform:translateX(-100%);transition:transform .2s;}
+    body.menu-open #sidebar{transform:none;box-shadow:0 0 40px rgba(0,0,0,.4);}
+    #main{margin-left:0;}
+    #menu-btn{display:block;}
+    .card-grid,.home-grid,.io-grid,.io-grid.two,.gloss-grid,.builder{grid-template-columns:1fr;}
+    #content{padding:16px;}
+    #topbar{height:auto;min-height:60px;padding:10px 16px;gap:10px;flex-wrap:wrap}
+    #topbar h1{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #search-wrap{flex:1 0 100%;order:5}
+    #search{width:100%}
+    .progress-bar{width:60px}
+    .hero{padding:26px 22px}
+    .hero .he{display:none}
+  }
+
+
+  .home-hero p{max-width:560px}
+  .hero-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+  .cta{background:#fff;color:var(--navy);border:0;border-radius:12px;padding:14px 24px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  .cta:hover{transform:translateY(-1px)}
+  .cta-sub{font-size:14px;opacity:.92}
+  .path-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:30px}
+  .path{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+  .path-who{font-size:13px;font-weight:800;color:var(--navy2);letter-spacing:.3px}
+  .path h3{font-size:18px;color:var(--navy);margin:6px 0 6px}
+  .path p{font-size:14px;color:var(--gray);line-height:1.55;flex:1;margin-bottom:14px}
+  .path-btn{background:var(--navy2);color:#fff;border:0;border-radius:10px;padding:11px 14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+  .path-btn:hover{background:var(--navy)}
+  .home-group{margin-top:30px}
+  .hc-state:empty{display:none}
+  .hc-state.done{background:#e3f4ea;color:var(--green);font-weight:700}
+  .progress-label{white-space:nowrap}
+  @media(max-width:900px){.path-grid{grid-template-columns:1fr}}
+
+  /* ── v3: 원리 상자 · 정확하게 말하기 · 설명 연습 ── */
+  .copy-box{border:1px solid #d9dee8;border-radius:12px;margin:12px 0;overflow:hidden}.copy-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:#f3f5f9;font-weight:700;font-size:14px}.copy-h .next-btn{padding:6px 14px;font-size:13px}.copy-box pre{margin:0;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.6;max-height:260px;overflow:auto;font-family:inherit}
+  .deep { background:#F4F1FA; border:1px solid #d9d0ee; border-left:4px solid #6b4fb3; border-radius:10px; padding:13px 17px; margin-top:16px; }
+  .deep .deep-h { color:#4d3891; font-weight:800; font-size:14px; margin-bottom:5px; }
+  .deep p, .deep li { font-size:15px; line-height:1.8; color:#2f2a45; } .deep p + p { margin-top:6px; } .deep ol, .deep ul { padding-left:20px; }
+  .fix { background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px 20px; margin-bottom:14px; }
+  .fix .fx-q { font-size:13px; font-weight:800; color:var(--gray); letter-spacing:.3px; margin-bottom:8px; }
+  .fix .fx-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .fix .fx-no, .fix .fx-ok { border-radius:10px; padding:11px 14px; font-size:15px; line-height:1.75; }
+  .fix .fx-no { background:var(--redbg); color:#6b1d1d; border:1px solid #efc4c4; }
+  .fix .fx-ok { background:var(--greenbg); color:#1d4d20; border:1px solid #b9dcbb; }
+  .fix .fx-no b, .fix .fx-ok b { display:block; font-size:12.5px; margin-bottom:3px; }
+  .fix .fx-why { font-size:14.5px; line-height:1.75; color:#333; margin-top:9px; }
+  .dr-top { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:6px 0 14px; }
+  .dr-count { margin-left:auto; font-size:14px; color:var(--gray); font-weight:700; }
+  .dr-card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:18px 22px; margin-bottom:12px; }
+  .dr-card.s2 { border-left:5px solid var(--green); } .dr-card.s1 { border-left:5px solid #d9a400; } .dr-card.s0 { border-left:5px solid var(--red); }
+  .dr-day { font-size:12.5px; font-weight:800; color:var(--navy3); letter-spacing:.4px; }
+  .dr-q { font-size:17.5px; font-weight:800; color:var(--navy); margin:4px 0 4px; line-height:1.55; }
+  .dr-hint { font-size:14px; color:var(--gray); margin-bottom:10px; }
+  .dr-ans { border-top:1px dashed var(--border); margin-top:12px; padding-top:12px; }
+  .dr-ans .one { background:#FBF1EC; border:1.5px solid #D97757; border-radius:10px; padding:10px 14px; font-size:15.5px; line-height:1.8; color:#3a2a22; }
+  .dr-ans .lab2 { font-size:12.5px; font-weight:800; color:var(--gray); margin:12px 0 4px; letter-spacing:.3px; }
+  .dr-ans ul { padding-left:20px; } .dr-ans li { font-size:15px; line-height:1.75; color:#2a2f36; }
+  .dr-ans .fu { background:var(--light); border-radius:10px; padding:10px 14px; font-size:15px; line-height:1.75; color:#24324a; }
+  .dr-rate { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; align-items:center; }
+  .dr-rate span { font-size:13.5px; color:var(--gray); }
+  .dr-rate button { border:1px solid var(--border); background:#fff; border-radius:9px; padding:7px 13px; font-family:inherit; font-size:14.5px; cursor:pointer; color:#222; }
+  .dr-rate button.on { background:var(--navy2); color:#fff; border-color:var(--navy2); }
+  .before3 { background:#FFF8E6; border:1px solid #ecd28a; border-radius:12px; padding:14px 18px; margin:0 0 22px; }
+  .before3 h4 { color:#7a5200; font-size:16px; margin-bottom:6px; } .before3 li { font-size:15px; line-height:1.8; color:#3d3210; } .before3 ol { padding-left:20px; }
+  .step-body .mono, .path-tag .mono, details.qa .a { overflow-wrap:anywhere; word-break:break-word; }
+  @media (max-width:720px){ .fix .fx-row { grid-template-columns:1fr; } .dr-count { margin-left:0; width:100%; } }
+
+  /* ── 7일 과정 추가 요소 ── */
+  .goal-box { background:#fff; border:1px solid var(--border); border-left:4px solid var(--navy2); border-radius:10px; padding:16px 20px; margin-bottom:22px; }
+  .goal-box h4 { color:var(--navy); font-size:16px; margin-bottom:8px; }
+  .goal-box ol { padding-left:20px; } .goal-box li { font-size:15px; line-height:1.8; color:#333; }
+  .goal-box .meta { font-size:13.5px; color:var(--gray); margin-top:8px; }
+  .lesson { background:#fff; border:1px solid var(--border); border-radius:14px; padding:22px 24px; margin:0 0 22px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+  .lesson > h3 { font-size:19px; color:var(--navy); margin-bottom:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .lesson > h3 .ln { background:var(--navy); color:#fff; font-size:13px; padding:3px 10px; border-radius:8px; }
+  .lesson p.body, .lesson .body { font-size:15.5px; line-height:1.8; color:#2a2f36; }
+  .lesson .body + .body { margin-top:8px; }
+  .lab { font-size:13px; font-weight:800; letter-spacing:.5px; margin:16px 0 6px; display:flex; align-items:center; gap:6px; }
+  .lab.why { color:var(--navy2); } .lab.ana { color:#8a5a00; } .lab.scr { color:var(--green); }
+  .why-box { background:var(--light); border-radius:10px; padding:12px 16px; font-size:15.5px; line-height:1.75; color:#24324a; }
+  .ana-box { background:var(--tip); border-radius:10px; padding:12px 16px; font-size:15.5px; line-height:1.75; color:#4a3b10; border-left:3px solid var(--tipborder); }
+  .lesson .steps { margin:8px 0 4px; }
+  .say { background:#FBF1EC; border:1.5px solid #D97757; border-radius:12px; padding:14px 18px; margin-top:16px; }
+  .say .say-h { color:#a2502f; font-weight:800; font-size:14px; margin-bottom:6px; }
+  .say p { font-size:15.5px; line-height:1.85; color:#3a2a22; }
+  .say p + p { margin-top:6px; }
+  .qa-list { margin-top:14px; display:flex; flex-direction:column; gap:8px; }
+  .qa-list .qa-h { font-size:13px; font-weight:800; color:var(--gray); letter-spacing:.5px; }
+  details.qa { border:1px solid var(--border); border-radius:10px; background:#fafcff; }
+  details.qa summary { cursor:pointer; padding:11px 14px; font-size:15px; color:var(--navy); list-style:none; display:flex; gap:8px; }
+  details.qa summary::-webkit-details-marker { display:none; }
+  details.qa summary::before { content:'Q'; background:var(--navy3); color:#fff; border-radius:5px; font-size:12px; padding:1px 6px; height:fit-content; margin-top:2px; }
+  details.qa[open] summary { border-bottom:1px dashed var(--border); }
+  details.qa .a { padding:11px 14px 13px 40px; font-size:15px; line-height:1.75; color:#333; }
+  .try { background:var(--greenbg); border:1px solid #b9dcbb; border-radius:12px; padding:16px 20px; margin:6px 0 22px; }
+  .try h4 { color:var(--green); font-size:16px; margin-bottom:8px; }
+  .try ol { padding-left:20px; } .try li { font-size:15px; line-height:1.8; color:#2a3a2a; }
+  .quiz { background:#fff; border:1px solid var(--border); border-radius:14px; padding:18px 22px; margin-bottom:22px; }
+  .quiz > h4 { color:var(--navy); font-size:16px; margin-bottom:4px; }
+  .quiz .qz { border-top:1px solid var(--border); padding:14px 0 6px; }
+  .quiz .qz:first-of-type { border-top:none; }
+  .quiz .qq { font-size:15.5px; font-weight:700; color:#222; margin-bottom:8px; line-height:1.6; }
+  .quiz .opts { display:flex; flex-direction:column; gap:6px; }
+  .quiz .opt { text-align:left; background:var(--lightgray); border:1px solid var(--border); border-radius:9px; padding:9px 13px; font-family:inherit; font-size:15px; cursor:pointer; color:#222; font-weight:500; }
+  .quiz .opt:hover:not(:disabled) { border-color:var(--navy3); background:#fff; }
+  .quiz .opt.right { background:var(--greenbg); border-color:var(--green); color:#1d4d20; font-weight:700; }
+  .quiz .opt.wrong { background:var(--redbg); border-color:var(--red); color:#7a1a1a; }
+  .quiz .opt:disabled { cursor:default; }
+  .quiz .exp { font-size:14.5px; color:#333; background:var(--light); border-radius:8px; padding:9px 12px; margin-top:8px; line-height:1.65; }
+  .quiz .score { font-size:14px; color:var(--gray); margin-top:8px; }
+  .next-row { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:10px; }
+  .next-btn { background:var(--navy2); color:#fff; border:none; border-radius:10px; padding:11px 18px; font-family:inherit; font-size:15px; cursor:pointer; }
+  .next-btn.ghost { background:#fff; color:var(--navy2); border:1px solid var(--border); }
+  .ext-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:10px 0; }
+  .ext { background:#fff; border:1px solid var(--border); border-radius:9px; padding:9px 11px; font-size:14px; line-height:1.5; color:#333; }
+  .ext b { display:block; font-size:15px; color:var(--navy); font-family:Consolas,'D2Coding',monospace; }
+  .mdlab { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:10px 0; }
+  .mdlab textarea { width:100%; min-height:300px; border:1px solid var(--border); border-radius:10px; padding:12px; font-family:Consolas,'D2Coding','Malgun Gothic',monospace; font-size:14.5px; line-height:1.6; resize:vertical; background:#fbfcfe; }
+  .mdlab .pane-h { font-size:13px; font-weight:800; color:var(--gray); margin-bottom:5px; }
+  .mdview { border:1px solid var(--border); border-radius:10px; padding:12px 16px; min-height:260px; background:#fff; font-size:15px; line-height:1.7; }
+  .mdview h1 { font-size:22px; color:var(--navy); margin:4px 0 8px; } .mdview h2 { font-size:18px; color:var(--navy); margin:10px 0 6px; } .mdview h3 { font-size:16px; color:var(--navy2); margin:8px 0 4px; }
+  .mdview ul, .mdview ol { padding-left:22px; margin:4px 0; } .mdview blockquote { border-left:3px solid var(--navy4); padding-left:10px; color:var(--gray); margin:6px 0; }
+  .mdview p { margin:4px 0; } .mdview a { color:var(--navy2); }
+  .mono { font-family:Consolas,'D2Coding',monospace; background:#f1f3f7; border-radius:4px; padding:1px 6px; font-size:14px; color:#7a2e12; }
+  .gh { border:1px solid #d0d7de; border-radius:12px; overflow:hidden; background:#fff; margin:12px 0; max-width:780px; font-size:14px; }
+  .gh-top { background:#f6f8fa; border-bottom:1px solid #d0d7de; padding:10px 14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; color:#1f2328; }
+  .gh-top b { color:#0969da; } .gh-pill { border:1px solid #d0d7de; border-radius:6px; padding:3px 9px; background:#fff; font-size:13px; }
+  .gh-row { display:flex; gap:10px; padding:8px 14px; border-bottom:1px solid #eaeef2; color:#1f2328; align-items:center; }
+  .gh-row .msg { color:#59636e; margin-left:auto; text-align:right; font-size:13px; }
+  .gh .pin { background:#D97757; color:#fff; border-radius:50%; width:20px; height:20px; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; flex-shrink:0; }
+  .gh-readme { padding:12px 16px; } .gh-readme h4 { font-size:17px; border-bottom:1px solid #eaeef2; padding-bottom:5px; margin-bottom:6px; }
+  .plan-row { display:grid; grid-template-columns:120px 1fr; gap:12px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:12px 16px; margin-bottom:8px; align-items:center; }
+  .plan-row .d { font-weight:800; color:var(--navy); }
+  .plan-row .w { font-size:15px; line-height:1.6; color:#333; }
+  .gl-row { display:grid; grid-template-columns:170px 1fr; gap:12px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:11px 15px; margin-bottom:7px; }
+  .gl-row b { color:var(--navy); font-size:15.5px; } .gl-row .cat { display:inline-block; font-size:12px; background:var(--accent); color:var(--navy2); padding:1px 7px; border-radius:6px; margin-top:4px; }
+  .gl-row .m { font-size:15px; line-height:1.65; color:#333; } .gl-row .an { font-size:14px; color:#8a5a00; margin-top:3px; }
+  .gl-row .go { font-size:13px; color:var(--navy2); cursor:pointer; text-decoration:underline; background:none; border:none; font-family:inherit; padding:0; margin-top:3px; }
+  #gl-search { border:1px solid var(--border); border-radius:10px; padding:10px 14px; font-size:16px; width:100%; max-width:420px; font-family:inherit; margin-bottom:12px; }
+  .run-row td:first-child { white-space:nowrap; font-weight:700; color:var(--navy); }
+
+
+  button.plan-row { width:100%; text-align:left; font-family:inherit; cursor:pointer; font-weight:500; }
+  button.plan-row:hover { border-color:var(--navy3); box-shadow:0 4px 12px rgba(27,58,107,.1); }
+  .plan-row .pri { display:block; font-size:12px; margin-top:3px; color:var(--navy2); }
+  .plan-row .pri.hot { color:#c0392b; } .plan-row .pri.opt { color:var(--gray); } .plan-row .pri.reh { color:#a2502f; }
+  .plan-row.cr { grid-template-columns:150px 1fr; }
+  .pri-badge { display:inline-block; background:#FBF1EC; color:#a2502f; border:1px solid #efc7b6; border-radius:8px; padding:1px 8px; font-weight:800; font-size:12.5px; margin-right:6px; }
+  .tb { display:flex; gap:12px; align-items:flex-start; background:#fff; border:1px solid var(--border); border-radius:10px; padding:12px 16px; margin-bottom:8px; cursor:pointer; }
+  .tb input { width:19px; height:19px; accent-color:var(--green); margin-top:3px; flex-shrink:0; }
+  .tb .tq { font-weight:800; color:var(--navy); font-size:15px; } .tb .th { font-size:14px; color:var(--gray); margin-top:3px; line-height:1.6; }
+  .tb.ok { background:var(--greenbg); border-color:#b9dcbb; }
+  .tb-score { font-weight:800; color:var(--navy); margin-top:6px; }
+  /* ── 화면 모형 ── */
+  .mock-wrap { margin:8px 0 6px; }
+  .mock { border:1px solid #c9d3df; border-radius:12px; overflow:hidden; background:#fff; box-shadow:0 4px 16px rgba(20,40,80,.08); font-size:14px; color:#1f2328; }
+  .pin { background:#D97757; color:#fff; border:2px solid #fff; border-radius:50%; width:24px; height:24px; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; flex-shrink:0; cursor:pointer; box-shadow:0 0 0 2px rgba(217,119,87,.35); vertical-align:middle; margin-left:4px; padding:0; font-family:inherit; line-height:1; }
+  .pin.on { background:var(--navy); box-shadow:0 0 0 4px rgba(27,58,107,.3); }
+  .legend { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:6px 14px; margin:10px 0 0; }
+  .legend li { display:flex; gap:8px; align-items:flex-start; font-size:14.5px; line-height:1.6; color:#333; padding:6px 8px; border-radius:8px; transition:background .2s; }
+  .legend li.on { background:#FBF1EC; }
+  .lpin { background:#D97757; color:#fff; border-radius:50%; min-width:20px; height:20px; display:inline-flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:800; margin-top:2px; }
+  .mock-cap { font-size:12.5px; color:var(--gray); margin-top:6px; }
+  .ms-row { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; padding:16px; background:#f3f3f3; }
+  .ms-card { background:#fff; padding:18px 18px 20px; box-shadow:0 2px 6px rgba(0,0,0,.12); min-width:0; }
+  .ms-logo { display:flex; align-items:center; gap:2px; font-weight:700; color:#5e5e5e; font-size:14px; flex-wrap:wrap; }
+  .ms-logo i { width:8px; height:8px; display:inline-block; } .ms-logo i:nth-child(1){background:#f25022} .ms-logo i:nth-child(2){background:#7fba00} .ms-logo i:nth-child(3){background:#00a4ef} .ms-logo i:nth-child(4){background:#ffb900;margin-right:6px}
+  .ms-h { font-size:19px; font-weight:700; margin:12px 0 10px; }
+  .ms-sub { font-size:13px; color:#555; margin-top:8px; }
+  .ms-in { border-bottom:1.5px solid #666; padding:6px 2px; color:#333; display:flex; justify-content:space-between; align-items:center; }
+  .ms-link { font-size:12.5px; color:#0067b8; margin:10px 0; }
+  .ms-btn { background:#0067b8; color:#fff; padding:6px 14px; display:inline-flex; align-items:center; margin-top:12px; float:right; }
+  .ms-num { font-size:40px; font-weight:700; text-align:center; margin-top:10px; letter-spacing:4px; }
+  .win-top { background:#f3f6fb; border-bottom:1px solid #dde3ea; padding:8px 12px; display:flex; justify-content:space-between; align-items:center; font-weight:700; }
+  .win-tool { font-weight:600; background:#fff; border:1px solid #dde3ea; border-radius:6px; padding:3px 8px; display:inline-flex; align-items:center; }
+  .win-body { display:grid; grid-template-columns:230px 1fr; min-height:170px; }
+  .win-nav { background:#f8fafd; border-right:1px solid #e5e9ef; padding:8px 0; }
+  .win-nav div { padding:6px 12px; display:flex; align-items:center; gap:3px; white-space:nowrap; }
+  .win-nav .hl { background:#dbe8f9; font-weight:700; } .win-nav .dim { color:#777; }
+  .win-list .wl-h, .win-list .wl { display:flex; justify-content:space-between; padding:7px 14px; border-bottom:1px solid #f0f2f5; align-items:center; }
+  .win-list .wl-h { font-size:12.5px; color:#666; font-weight:700; }
+  .ol-top { background:#0f6cbd; color:#fff; padding:8px 12px; display:flex; gap:14px; align-items:center; }
+  .ol-brand { font-weight:800; } .ol-search { background:#fff; color:#666; border-radius:6px; padding:4px 10px; flex:1; max-width:340px; display:flex; align-items:center; justify-content:space-between; }
+  .ol-body { display:grid; grid-template-columns:46px 170px 1fr; min-height:180px; }
+  .ol-rail { background:#f0f0f0; display:flex; flex-direction:column; align-items:center; gap:12px; padding-top:10px; font-size:17px; }
+  .ol-rail div { display:flex; flex-direction:column; align-items:center; gap:3px; }
+  .ol-rail .on { background:#dbe8f9; border-radius:6px; padding:2px 6px; }
+  .ol-folders div { padding:6px 12px; font-size:13.5px; display:flex; justify-content:space-between; align-items:center; }
+  .ol-folders .on { background:#dbe8f9; font-weight:700; } .ol-folders .on b { color:#0f6cbd; }
+  .ol-new { background:#0f6cbd; color:#fff; margin:8px; border-radius:6px; justify-content:center!important; gap:4px; }
+  .ol-list { border-left:1px solid #e5e9ef; }
+  .ol-m { padding:8px 14px; border-bottom:1px solid #f0f2f5; display:block; }
+  .ol-m small { display:block; color:#555; font-size:13px; font-weight:500; }
+  .ol-m.unread { font-weight:800; border-left:3px solid #0f6cbd; }
+  .cl-body { display:grid; grid-template-columns:210px 1fr; min-height:220px; background:#faf9f5; }
+  .cl-side { background:#f0eee6; border-right:1px solid #e2ddd0; padding:10px; font-size:13.5px; }
+  .cl-new { background:#fff; border:1px solid #e2ddd0; border-radius:8px; padding:7px 10px; font-weight:700; display:flex; align-items:center; justify-content:space-between; }
+  .cl-sec { color:#6b6757; font-size:12.5px; font-weight:800; margin:12px 2px 4px; display:flex; align-items:center; justify-content:space-between; }
+  .cl-item { padding:5px 4px; color:#3d3929; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .cl-main { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; gap:16px; }
+  .cl-hello { font-size:22px; color:#3d3929; font-family:Georgia,serif; }
+  .cl-input { width:100%; max-width:440px; background:#fff; border:1px solid #d9d4c7; border-radius:14px; padding:12px 14px; box-shadow:0 2px 8px rgba(0,0,0,.05); }
+  .cl-ph { color:#8a8574; display:flex; align-items:center; gap:4px; }
+  .cl-tools { display:flex; justify-content:space-between; align-items:center; margin-top:16px; }
+  .cl-plus { border:1px solid #d9d4c7; border-radius:8px; padding:2px 8px; display:inline-flex; align-items:center; }
+  .cl-send { background:#D97757; color:#fff; border-radius:8px; width:28px; height:28px; display:inline-flex; align-items:center; justify-content:center; font-weight:800; }
+  /* 개념 그림 */
+  .flow { display:flex; align-items:stretch; gap:6px; margin:4px 0 8px; flex-wrap:wrap; }
+  .fb { flex:1; min-width:120px; background:#fff; border:1.5px solid var(--border); border-radius:12px; padding:12px; text-align:center; font-size:24px; }
+  .fb b { display:block; font-size:15px; color:var(--navy); margin-top:4px; } .fb small { display:block; font-size:12.5px; color:var(--gray); font-weight:500; }
+  .fb.key { border-color:#D97757; background:#FBF1EC; } .fb.ms { border-color:var(--navy3); background:var(--light); }
+  .fa { display:flex; align-items:center; font-size:22px; color:var(--navy3); font-weight:800; }
+  .flow-no { background:#f4f4f4; border:1.5px dashed #b9b9b9; border-radius:10px; padding:10px 14px; font-size:14.5px; color:#555; margin-bottom:12px; }
+  .scope { display:grid; grid-template-columns:2fr 1fr; gap:12px; margin-bottom:14px; }
+  .sc-outer { border:2px solid var(--navy3); border-radius:14px; padding:12px; background:var(--light); }
+  .sc-inner { border:2.5px solid #D97757; border-radius:12px; padding:12px; background:#fff; margin:8px 0; }
+  .sc-lab { font-size:14px; font-weight:800; color:var(--navy); } .sc-lab.in { color:#a2502f; }
+  .sc-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .sc-chips span, .sc-locked span { background:#FBF1EC; border:1px solid #efc7b6; border-radius:14px; padding:4px 10px; font-size:13.5px; }
+  .sc-chips.grey span { background:#eee; border-color:#ddd; color:#666; }
+  .sc-locked { display:flex; gap:6px; flex-wrap:wrap; } .sc-locked span { background:#fff; border-color:var(--border); color:#777; }
+  .sc-out { border:2px dashed #bbb; border-radius:14px; padding:12px; background:#fafafa; }
+  /* 요약 · 진도판 · 타이머 */
+  .sum { background:linear-gradient(135deg,#F2F6FC,#fff); border:1.5px solid var(--navy4); border-radius:14px; padding:18px 22px; margin-bottom:22px; }
+  .sum h4 { color:var(--navy); font-size:16.5px; margin-bottom:6px; } .sum ul { padding-left:20px; } .sum li { font-size:15px; line-height:1.8; }
+  .sum30 { margin-top:12px; background:#FBF1EC; border-radius:10px; padding:11px 15px; } .sum30 b { color:#a2502f; font-size:14px; } .sum30 p { font-size:15.5px; line-height:1.75; margin-top:4px; color:#3a2a22; }
+  #day-board { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; }
+  .db { background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px 8px; text-align:center; cursor:pointer; font-family:inherit; }
+  .db:hover { border-color:var(--navy3); } .db .dn { font-size:13px; font-weight:800; color:var(--navy2); } .db .di { font-size:22px; margin:4px 0; }
+  .db .ds { font-size:12.5px; color:var(--gray); font-weight:600; } .db.done { background:var(--greenbg); border-color:#b9dcbb; } .db.done .ds { color:var(--green); }
+  .timer { background:var(--navy); color:#fff; border-radius:14px; padding:16px 20px; margin:6px 0 10px; }
+  .t-now { display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  #t-clock { font-size:34px; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:1px; }
+  #t-seg { font-size:15.5px; line-height:1.5; flex:1; min-width:200px; }
+  .t-bar { height:8px; background:rgba(255,255,255,.2); border-radius:4px; margin:12px 0; overflow:hidden; } #t-fill { height:100%; width:0; background:#D97757; transition:width .5s; }
+  .t-btns { display:flex; gap:8px; } .timer .next-btn.ghost { background:transparent; color:#fff; border-color:rgba(255,255,255,.4); }
+  tr.now td { background:#FBF1EC!important; }
+  @media(max-width:760px){
+    .legend{grid-template-columns:1fr;} .ms-row{grid-template-columns:1fr;} .win-body{grid-template-columns:1fr;} .win-nav{border-right:none;border-bottom:1px solid #e5e9ef}
+    .ol-body{grid-template-columns:40px 1fr;} .ol-list{grid-column:1/-1;border-left:none;border-top:1px solid #e5e9ef}
+    .cl-body{grid-template-columns:1fr;} .scope{grid-template-columns:1fr;} .fa{transform:rotate(90deg);width:100%;justify-content:center} .fb{flex:1 0 100%}
+    #day-board{grid-template-columns:repeat(4,1fr);}
+  }
+  @media(max-width:760px){
+    .ext-grid{grid-template-columns:1fr 1fr;} .mdlab{grid-template-columns:1fr;}
+    .plan-row,.gl-row{grid-template-columns:1fr;} .lesson{padding:18px 16px;}
+  }
+  @media print{ #sidebar,#topbar{display:none} #main{margin-left:0} .page{display:block!important;page-break-after:always} }
+
+</style>
+</head>
+<body>
+<nav id="sidebar" aria-label="목차"><div id="sidebar-header"><div class="brand">FOR INSTRUCTORS</div><h2>Claude 교육<br>강사용</h2><span class="badge">🎤 60분 실습 강의</span></div><div id="nav"><div class="nav-section">강사용</div><div class="nav-item active" data-page="home"><span class="icon">🏠</span> 강사용 홈</div><div class="nav-item" data-page="lecture"><span class="icon">🎤</span> 강의 진행안</div><div class="nav-item" data-page="script"><span class="icon">📜</span> 장별 설명 대본</div><div class="nav-item" data-page="qna"><span class="icon">💬</span> 예상 질문과 답</div><div class="nav-item" data-page="drill"><span class="icon">🗣️</span> 설명 연습 카드</div><div class="nav-item" data-page="accuracy"><span class="icon">🎯</span> 정확하게 말하기</div><div class="nav-item" data-page="guide"><span class="icon">🗺️</span> 강의 준비하는 법</div><div class="nav-item" data-page="refs"><span class="icon">📎</span> 공식 근거</div><div class="nav-section">교육생용</div><a class="nav-item" style="text-decoration:none" href="https://gywn000929-bot.github.io/claude-edu/manual.html" target="_blank" rel="noopener"><span class="icon">📘</span> 자습 매뉴얼 (공개)</a></div></nav>
+<div id="main">
+  <div id="topbar"><button id="menu-btn" type="button" aria-label="목차 열기">☰ 목차</button><h1 id="page-title">강사용 홈</h1></div>
+  <div id="content">
+<div id="page-home" class="page active"><div class="hero"><span class="he">🎤</span><div class="chapter-label">For instructors</div><h2>Claude 교육 · 강사용</h2><p>60분 실습 강의를 준비하고 진행하는 강사를 위한 페이지입니다. 진행안과 강의 노트를 하나로 합쳤으니 이 페이지만 열면 됩니다. 교육생에게는 아래의 자습 매뉴얼 링크만 전달하세요.</p></div><div class="card-grid"><div class="card"><h4>📘 교육생에게 줄 링크</h4><p>혼자 공부하는 자습 매뉴얼입니다. 강사용 내용은 들어 있지 않습니다.</p><p style="margin-top:8px"><a href="https://gywn000929-bot.github.io/claude-edu/manual.html" target="_blank" rel="noopener">자습 매뉴얼 열기</a></p><p class="mono" id="learn-url" style="margin-top:6px;overflow-wrap:anywhere">https://gywn000929-bot.github.io/claude-edu/manual.html</p><p style="margin-top:8px"><button type="button" class="next-btn" data-copyel="learn-url">복사</button></p></div><div class="card"><h4>⏱️ 이 페이지 쓰는 순서</h4><p><strong>강의 전날</strong>: 장별 대본을 한 번 읽고, 설명 연습 카드에서 보안 카드만 소리 내어 답하기, 진행안의 실습 ①~③ 해 보기</p><p style="margin-top:6px"><strong>강의 중</strong>: 강의 진행안의 타이머를 켜 두기</p></div></div><div class="section-title" style="margin-top:22px">강의 준비와 진행</div><div class="home-grid"><button class="home-card" data-go="lecture"><div class="icon2">🎤</div><h3>강의 진행안</h3><p>시간표, 타이머, 순서별 대본, 막힐 때 쓰는 문장, 체크리스트</p></button><button class="home-card" data-go="script"><div class="icon2">📜</div><h3>장별 설명 대본</h3><p>절마다 이렇게 설명하세요</p></button><button class="home-card" data-go="qna"><div class="icon2">💬</div><h3>예상 질문과 답</h3><p>보안, IT 승인, M365, Claude, GitHub</p></button><button class="home-card" data-go="drill"><div class="icon2">🗣️</div><h3>설명 연습 카드</h3><p>질문을 보고 말해 본 뒤 모범 답 확인</p></button><button class="home-card" data-go="accuracy"><div class="icon2">🎯</div><h3>정확하게 말하기</h3><p>틀리기 쉬운 표현 8가지</p></button><button class="home-card" data-go="guide"><div class="icon2">🗺️</div><h3>강의 준비하는 법</h3><p>하루 속성 코스와 준비 확인</p></button><button class="home-card" data-go="refs"><div class="icon2">📎</div><h3>공식 근거</h3><p>강의에서 한 말의 출처 링크</p></button></div></div>
+<div id="page-guide" class="page"><div class="hero"><span class="he">🗺️</span><div class="chapter-label">How to use</div><h2>강의 준비하는 법</h2><p>강사가 미리 배우고 연습하는 순서입니다. 내용 공부는 자습 매뉴얼(공개 링크)에서 하고, 말하는 연습은 이 페이지에서 합니다.</p></div><div class="note">✅ <strong>자료가 둘로 나뉘었습니다.</strong> 교육생이 보는 자습 매뉴얼에는 강사용 내용이 전혀 없습니다. 대본, 예상 질문, 설명 연습 카드, 진행안, 공식 근거는 모두 이 페이지에 있습니다.</div><div class="section-title">⚡ 하루 속성 코스 (약 5시간)</div><div class="section-sub">시간이 하루뿐이라면 이 순서대로만 하세요. 목표는 "다 읽기"가 아니라 <strong>안 보고 교육생에게 설명할 수 있게 되기</strong>입니다.</div><a style="text-decoration:none;color:inherit" class="plan-row cr" href="https://gywn000929-bot.github.io/claude-edu/manual.html#d1" target="_blank" rel="noopener"><div class="d">0:00 – 0:25<span class="pri ">⭐ 필수</span></div><div class="w"><b>Day 1</b> · 계정 = 출입증, 클라우드 = 은행, 확장자 = 봉투 라벨. 화면 그림 두 개만 눌러 보고 넘어가기</div></a><a style="text-decoration:none;color:inherit" class="plan-row cr" href="https://gywn000929-bot.github.io/claude-edu/manual.html#d2" target="_blank" rel="noopener"><div class="d">0:25 – 1:05<span class="pri ">⭐ 필수</span></div><div class="w"><b>Day 2</b> · M365 건물 비유 + Outlook·OneDrive 화면 그림. 회사 OneDrive ≠ 개인 OneDrive 꼭 기억</div></a><a style="text-decoration:none;color:inherit" class="plan-row cr" href="https://gywn000929-bot.github.io/claude-edu/manual.html#d3" target="_blank" rel="noopener"><div class="d">1:05 – 1:40<span class="pri ">⭐ 필수</span></div><div class="w"><b>Day 3</b> · claude.ai를 실제로 열고 새 채팅에서 부탁 1번, "더 짧게"로 고치기 1번</div></a><a style="text-decoration:none;color:inherit" class="plan-row cr" href="https://gywn000929-bot.github.io/claude-edu/manual.html#d4" target="_blank" rel="noopener"><div class="d">1:40 – 2:40<span class="pri hot">🔥 최우선</span></div><div class="w"><b>Day 4</b> · 교육생이 제일 궁금해할 보안 파트. 예상 질문을 전부 펼쳐서 소리 내어 답해 보기</div></a><a style="text-decoration:none;color:inherit" class="plan-row cr" href="https://gywn000929-bot.github.io/claude-edu/manual.html#d5" target="_blank" rel="noopener"><div class="d">2:40 – 3:15<span class="pri ">⭐ 필수</span></div><div class="w"><b>Day 5 + 실습모드</b> · 실습모드 ①~⑤를 직접 눌러 보기. 특히 ③ 허용/거부</div></a><a style="text-decoration:none;color:inherit" class="plan-row cr" href="https://gywn000929-bot.github.io/claude-edu/manual.html#d6" target="_blank" rel="noopener"><div class="d">3:15 – 3:45<span class="pri ">💬 질문 대비</span></div><div class="w"><b>Day 6 · Day 7</b> · 처음 배울 때 헷갈리는 내용은 교육생도 궁금할 수 있어요. 6-2(마크다운), 7-1·7-4·7-6(GitHub·main·공개 주의)을 비유 한 줄씩 말할 수 있게</div></a><button type="button" class="plan-row cr" data-go="drill"><div class="d">3:45 – 4:25<span class="pri ">🗣️ 말하기</span></div><div class="w"><b>설명 연습 카드 + 정확하게 말하기</b> · 카드 20장을 소리 내어 답해 보고 모범 답과 비교. "막힘" 표시한 카드만 한 번 더. 틀리기 쉬운 표현 8가지는 꼭 읽기</div></button><button type="button" class="plan-row cr" data-go="lecture"><div class="d">4:25 – 5:00<span class="pri reh">🎤 리허설</span></div><div class="w"><b>강의 진행안</b> · 실습 ①~③을 강사가 교육생 역할로 직접 한 번 해 보기(예시 메일, 예시 파일). 돕는 규칙 5가지 읽기. 강의 전 확인 3가지(진행안 맨 위)도 챙기기</div></button><div class="divider"></div><div class="section-title">🗣️ 안 보고 설명하기 (가르칠 준비 확인)</div><div class="section-sub">화면을 덮고 교육생 앞이라고 생각하며 소리 내어 말해 보세요. 막힘없이 30초 안에 되면 체크합니다. 8개 다 체크되면 강의 준비 끝입니다. 모범 답이 궁금하면 <span style="text-decoration:underline;cursor:pointer;color:var(--navy2);font-weight:700" data-go="drill">설명 연습 카드</span>에서 확인하세요.</div><div id="tb-list"></div><div id="tb-score" class="tb-score"></div><details class="qa" style="margin-top:14px"><summary>시간이 더 있다면: 사흘 나눠 보기</summary><div class="a">첫째 날: Day 1~2 · 둘째 날: Day 3~4 · 셋째 날: Day 5~7 + 리허설</div></details><div class="step-body" style="margin-left:0;border-left:3px solid var(--navy3)"><h4>💡 강사에게</h4><p>"하라는 대로 했는데 왜 되는지는 모르겠다"는 느낌은 아주 정상입니다. 강사는 모든 걸 알 필요가 없고, <strong>왜 필요한지와 비유</strong>만 정확하면 됩니다. 기술 세부는 "그건 IT팀/공식 문서 확인 사항"이라고 말해도 충분합니다. Day 6·7(마크다운, GitHub)은 강의 본론에는 넣지 않지만, 처음 배울 때 헷갈리기 쉬운 것은 교육생도 물어볼 수 있으니 <strong>비유 한 줄로 답할 수 있을 만큼</strong>은 준비해 두세요.</p></div></div>
+<div id="page-qna" class="page"><div class="hero"><span class="he">💬</span><div class="chapter-label">Q & A</div><h2>예상 질문과 답</h2><p>강의 노트와 장별 자료의 질문을 한곳에 모았습니다. 짧게 답하고, 더 궁금해하시면 자습 매뉴얼의 해당 장을 같이 여세요.</p></div><div class="note">✅ <strong>모르는 질문이 나오면:</strong> "좋은 질문이에요. 정확히 확인해서 오늘 안에 알려 드릴게요." 다 알 필요는 없습니다. 근거는 <strong>공식 근거</strong> 페이지에서 찾을 수 있습니다.</div><div class="section-title" style="margin-top:24px">🔐 보안과 계정</div><div class="qa-list"><div class="qa-h">눌러서 답 보기</div><details class="qa"><summary>내 개인 메일도 Claude가 보게 되나요?</summary><div class="a">연결하지 않은 건 못 봐요. Claude가 닿는 건 연결한 회사 계정의 제 권한까지예요. Microsoft 계정은 한 번에 하나만 연결할 수 있어요. 네이버나 지메일은 마이크로소프트와 아예 다른 서비스라서, 따로 연결하지 않는 한 들어갈 길이 없어요.</div></details><details class="qa"><summary>다른 직원이나 팀장님 메일도 볼 수 있나요?</summary><div class="a">못 봐요. 연결한 사람이 원래 볼 수 있는 것만 보여요. 저도 다른 직원 메일은 못 보고요. 공유받은 폴더나 공유 메일함처럼 원래 권한이 있는 곳만 포함돼요.</div></details><details class="qa"><summary>비밀번호를 Claude에 넣는 건가요?</summary><div class="a">아니요. 비밀번호는 마이크로소프트 로그인 화면에만 입력해요. 비밀번호는 Claude에 넘어가지 않아요.</div></details><details class="qa"><summary>파일을 Claude가 가져가서 저장하나요?</summary><div class="a">메일함이나 파일을 통째로 복사해 두지는 않아요. 다만 Claude가 읽어 온 내용은 그 대화 기록에 남고, 파일 작업을 시키면 사본이 만들어지는 경우도 있어요.</div></details><details class="qa"><summary>Claude가 마음대로 메일을 보내면 어떡해요?</summary><div class="a">보내는 기능은 있지만 기본은 보내기 전에 확인을 받아요. 관리자가 그 기능을 막아 둘 수도 있어요. 그리고 저희는 "보내지는 말고 보여만 줘"라고 부탁하는 습관을 들이면 돼요.</div></details><details class="qa"><summary>그만 쓰고 싶으면요?</summary><div class="a">내 커넥터 화면(claude.ai/customize/connectors/yours)에서 연결 해제를 누르면 끊겨요. 오래 안 쓰면(90일) 저절로 만료되기도 해요.</div></details><details class="qa"><summary>회사 허락 없이 써도 되나요?</summary><div class="a">안 돼요. 처음 한 번은 회사 IT 관리자가 승인해야 연결이 돼요. 그래서 회사가 통제할 수 있는 거예요.</div></details><details class="qa"><summary>그래도 해킹당하면요?</summary><div class="a">"절대 안전"이라는 말은 어떤 서비스에도 쓸 수 없습니다. 다만 비밀번호를 넘기지 않고, 회사 2단계 인증이 그대로 걸리고, 회사가 언제든 권한을 회수할 수 있는 구조라는 점이 핵심입니다.</div></details><details class="qa"><summary>개인 마이크로소프트 계정(outlook.com, hotmail)은요?</summary><div class="a">마이크로소프트 계정은 한 번에 하나만 연결됩니다. 회사 계정을 연결해 둔 동안 개인 계정이 같이 붙지 않습니다. 참고로 개인용 Claude 요금제(Free·Pro·Max)에서는 개인 마이크로소프트 계정을 연결하는 선택지가 따로 있고, 회사용 요금제(Team·Enterprise)에는 그 선택지가 보이지 않습니다.</div></details><details class="qa"><summary>내 PC 바탕화면 파일은요?</summary><div class="a">커넥터는 회사 M365 안의 것만 봅니다. PC에만 있는 파일은 직접 올리거나(＋ 버튼) OneDrive에 넣어야 Claude가 볼 수 있습니다.</div></details><details class="qa"><summary>Claude가 메일을 지우거나 하지는 않나요?</summary><div class="a">쓰기 기능이 켜져 있으면 메일을 휴지통으로 옮기는 기능이 있습니다. 다만 실행 전에 확인을 받고, 휴지통으로 가는 것이라 되살릴 수 있으며, 회사 관리자가 그 기능을 막아 둘 수도 있습니다. 불안하면 부탁에 "아무것도 바꾸지 말고 읽기만"을 붙이세요.</div></details><details class="qa"><summary>결과가 틀리면 어떡해요?</summary><div class="a">원문 제목·날짜를 같이 달라고 해서 대조하고, 틀린 부분을 지적하면 고쳐 줍니다.</div></details></div><div class="section-title" style="margin-top:24px">🔌 연결과 IT 승인</div><div class="qa-list"><div class="qa-h">눌러서 답 보기</div><details class="qa"><summary>IT팀에 뭐라고 요청해요?</summary><div class="a">"Claude의 Microsoft 365 커넥터를 쓰려고 하는데, Entra 관리자 동의가 필요하다고 합니다. 공식 설정 문서 링크 드릴게요."라고 하고 근거 자료 페이지의 링크를 전달하세요.</div></details><details class="qa"><summary>필요 없는 기능만 끌 수 있어요?</summary><div class="a">네. 세 군데에서 조절합니다. ① 회사 관리자가 기능마다 허용·확인·차단을 정합니다. ② 내 커넥터 화면의 Microsoft 365 › Tool permissions(도구 권한)에서 기능을 하나씩 끌 수 있습니다. ③ 대화 중에는 ＋ 버튼에서 커넥터 자체를 끌 수 있습니다.</div></details><details class="qa"><summary>IT팀이 기술적으로 물어보면요?</summary><div class="a">이렇게 전하면 됩니다. "위임 권한(delegated permissions) 방식이고, Entra 전역 관리자가 테넌트에 한 번 동의해야 합니다. 등록되는 앱은 M365 MCP Client for Claude와 M365 MCP Server for Claude 두 개이고, 사용자·그룹을 지정해 쓸 사람을 제한할 수 있습니다. MFA는 적용되지만 위치(IP) 기반 조건부 액세스는 지원되지 않는다고 문서에 나와 있습니다." 나머지는 근거 자료의 공식 문서 링크를 전달하세요.</div></details></div><div class="section-title" style="margin-top:24px">🏢 마이크로소프트 365와 컴퓨터</div><div class="qa-list"><div class="qa-h">눌러서 답 보기</div><details class="qa"><summary>OneDrive랑 그냥 내 PC 폴더랑 뭐가 달라요?</summary><div class="a">OneDrive는 회사 클라우드에 있는 내 서랍이라, 노트북이 고장 나도 그대로 남아 있어요. 탐색기에서 ‘OneDrive - 회사이름’ 폴더가 그거예요.</div></details><details class="qa"><summary>탐색기에 구름 아이콘, 초록 체크는 뭐예요?</summary><div class="a">구름은 인터넷에만 있는 파일, 초록 체크는 이 PC에도 있는 파일, 빙글 도는 화살표는 지금 동기화 중이라는 뜻이에요.</div></details><details class="qa"><summary>office.com 들어갔더니 주소가 바뀌던데요?</summary><div class="a">정상이에요. 마이크로소프트가 홈 주소를 m365.cloud.microsoft로 바꿔서 자동으로 넘어가는 거예요.</div></details><details class="qa"><summary>아이디랑 이메일이 같은 거예요?</summary><div class="a">마이크로소프트는 같습니다. 회사 이메일 주소가 곧 로그인 아이디입니다. 네이버처럼 아이디와 메일이 따로인 서비스도 있습니다.</div></details><details class="qa"><summary>2단계 인증은 왜 귀찮게 하나요?</summary><div class="a">비밀번호가 새도 휴대폰이 없으면 못 들어오게 하는 두 번째 자물쇠입니다. 회사가 켜 두었다면 끌 수 없습니다.</div></details><details class="qa"><summary>회사 계정이랑 개인 계정을 같은 컴퓨터에서 써도 돼요?</summary><div class="a">네, 됩니다. 다만 둘이 섞이지 않게 "지금 어느 계정으로 들어와 있는지"를 오른쪽 위 프로필 사진에서 확인하는 습관이 좋습니다.</div></details><details class="qa"><summary>인터넷이 끊기면 파일을 못 여나요?</summary><div class="a">미리 PC에 받아 둔 파일(초록 체크)은 열립니다. 수정한 내용은 인터넷이 다시 연결되면 자동으로 창고와 맞춰집니다.</div></details><details class="qa"><summary>남의 회사 창고에 두면 위험하지 않나요?</summary><div class="a">회사가 마이크로소프트와 계약한 업무용 창고이고, 회사 계정 로그인(2단계 인증 포함)이 있어야 열립니다. 오히려 노트북을 잃어버려도 파일은 안전하다는 장점이 있습니다.</div></details><details class="qa"><summary>엣지랑 크롬 중에 뭘 써야 해요?</summary><div class="a">둘 다 됩니다. 회사에서 정한 브라우저가 있다면 그걸 쓰세요. 회사 계정 로그인은 엣지가 조금 더 매끄러운 경우가 많습니다.</div></details><details class="qa"><summary>확장자를 실수로 지우면요?</summary><div class="a">파일이 안 열리거나 엉뚱한 프로그램으로 열릴 수 있습니다. 원래 글자로 다시 붙이면 돌아옵니다.</div></details><details class="qa"><summary>M365랑 오피스(Office)는 다른 거예요?</summary><div class="a">오피스(워드·엑셀·파워포인트)가 M365 안에 들어 있는 일부입니다. M365가 더 큰 묶음이에요.</div></details><details class="qa"><summary>Copilot이라는 것도 보이던데 Claude랑 같은 거예요?</summary><div class="a">아니요. Copilot은 마이크로소프트가 만든 AI 도우미이고, Claude는 Anthropic이라는 다른 회사의 AI입니다. 둘 다 회사 정책에 따라 쓰는 도구가 정해집니다.</div></details><details class="qa"><summary>앱 Outlook이랑 웹 Outlook이 같은 메일이에요?</summary><div class="a">네. 둘 다 같은 회사 우편함을 보는 창문입니다. 한쪽에서 지우면 다른 쪽에서도 지워집니다.</div></details><details class="qa"><summary>"새 Outlook"으로 바꾸라는 안내가 떠요.</summary><div class="a">마이크로소프트가 Windows용 Outlook 앱 화면을 바꾸는 중입니다. 회사 IT 안내를 따르시면 되고, 메일 내용은 똑같습니다.</div></details><details class="qa"><summary>부서 공용 메일함도 있는데요?</summary><div class="a">권한을 받은 공유 메일함은 Outlook에서 같이 볼 수 있습니다. 권한이 있으면 Claude도 그 범위 안에서 찾을 수 있습니다.</div></details><details class="qa"><summary>파일을 OneDrive에서 지우면 PC에서도 지워져요?</summary><div class="a">네, 동기화되어 있으면 함께 지워집니다. 실수했다면 OneDrive 휴지통에서 일정 기간 복구할 수 있습니다.</div></details><details class="qa"><summary>USB에 저장하던 습관은요?</summary><div class="a">회사 서랍(OneDrive)에 두면 USB 분실 걱정도 없고 다른 자리에서도 열립니다.</div></details></div><div class="section-title" style="margin-top:24px">🤖 Claude 쓰는 법</div><div class="qa-list"><div class="qa-h">눌러서 답 보기</div><details class="qa"><summary>Claude가 인터넷을 다 뒤져서 답하는 거예요?</summary><div class="a">기본적으로는 배운 지식으로 답하고, 웹 검색 기능이 켜져 있으면 검색도 합니다. 회사 메일·파일은 Day 4의 "커넥터"를 연결해야 볼 수 있습니다.</div></details><details class="qa"><summary>제가 쓴 내용을 Claude가 다른 사람한테 알려주나요?</summary><div class="a">다른 사용자에게 내 대화를 보여주지 않습니다. 회사 플랜에서의 데이터 처리 방식은 회사 계약·관리자 설정을 따르므로, 정확한 내용은 IT팀 안내를 확인하세요.</div></details><details class="qa"><summary>어제 대화를 Claude가 기억해요?</summary><div class="a">같은 대화방 안에서는 앞 내용을 이어서 봅니다. 새 채팅에서는 기본적으로 처음부터 시작합니다(메모리 기능을 켠 경우는 일부 기억할 수 있음).</div></details><details class="qa"><summary>잘못 보낸 대화는 지울 수 있어요?</summary><div class="a">왼쪽 대화 목록에서 대화 이름 옆 메뉴(…) › 삭제로 지울 수 있습니다.</div></details><details class="qa"><summary>존댓말로 써야 해요?</summary><div class="a">상관없습니다. 반말이든 존댓말이든 똑같이 알아듣습니다. 편한 말투로 쓰시면 됩니다.</div></details><details class="qa"><summary>영어로 써야 더 잘하나요?</summary><div class="a">한국어로 충분히 잘합니다.</div></details></div><div class="section-title" style="margin-top:24px">📝 md와 GitHub</div><div class="qa-list"><div class="qa-h">눌러서 답 보기</div><details class="qa"><summary>md 파일이 뭐예요?</summary><div class="a">메모장으로 쓰는 문서인데, 제목 앞에 #, 목록 앞에 - 같은 표시를 붙이면 보기 좋게 정리돼서 보여요. 워드의 아주 가벼운 버전이라고 생각하시면 돼요.</div></details><details class="qa"><summary>GitHub은 뭐예요?</summary><div class="a">파일을 보관하면서 언제 누가 뭘 고쳤는지 기록이 다 남는 온라인 보관함이에요. 공유폴더에 '수정 이력'이 자동으로 붙는 느낌이에요.</div></details><details class="qa"><summary>레포지토리(저장소)는요?</summary><div class="a">프로젝트 하나를 담는 폴더 한 칸이에요. 예를 들어 '구매팀 매뉴얼' 저장소 하나.</div></details><details class="qa"><summary>main이 뭐예요?</summary><div class="a">그 저장소의 '정본', 최종본이에요. 고칠 땐 사본(브랜치)에서 고친 다음, 확인되면 main에 합쳐요.</div></details><details class="qa"><summary>그럼 우리 업무에 GitHub이 꼭 필요해요?</summary><div class="a">지금 당장은 아니에요. 오늘 배우신 M365 연결만으로 충분하고, GitHub은 매뉴얼 같은 걸 웹페이지로 만들어 공유할 때 쓰는 도구 정도로 알아 두시면 돼요.</div></details><details class="qa"><summary>md 파일은 뭘로 열어요?</summary><div class="a">메모장으로도 열리고(기호가 그대로 보임), 마크다운을 지원하는 프로그램이나 GitHub에서는 꾸며진 모양으로 보입니다. 업무용으로는 워드로 달라고 하는 게 편합니다.</div></details><details class="qa"><summary>그럼 이 교육 자료는 어디에 두는 게 맞아요?</summary><div class="a">지금 보시는 자습 매뉴얼은 회사 정보가 없는 일반 내용이라 공개 페이지에 있습니다. 회사 내부 자료는 회사 OneDrive·Teams로 공유하는 것이 원칙입니다.</div></details></div></div>
+<div id="page-refs" class="page"><div class="hero"><span class="he">📎</span><div class="chapter-label">References</div><h2>공식 근거</h2><p>강의에서 한 말의 근거입니다. 2026년 12월 22일에 다시 확인했습니다. "그거 확실해?"라고 물으시면 링크를 보여 드리면 됩니다.</p></div><div class="tbl-wrap"><table><thead><tr><th>강의에서 한 말</th><th>공식 문서가 말하는 것</th><th>출처</th></tr></thead><tbody><tr><td>내가 볼 수 있는 것만 봐요</td><td>위임 권한 방식이라 연결한 사용자의 권한 범위 안에서만 접근</td><td><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide" target="_blank" rel="noopener">Claude 보안 가이드</a></td></tr><tr><td>비밀번호를 알려 주지 않아요</td><td>OAuth 방식으로 Microsoft에서 로그인하고 허락만 함</td><td><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide" target="_blank" rel="noopener">Claude 보안 가이드</a></td></tr><tr><td>회사 계정 하나만 연결돼요</td><td>Microsoft 계정은 한 번에 하나만 연결 가능</td><td><a href="https://support.claude.com/en/articles/15183774-connect-to-microsoft-365" target="_blank" rel="noopener">Microsoft 365에 연결하기</a></td></tr><tr><td>처음에 IT가 한 번 승인해요</td><td>Entra 전역 관리자의 1회 동의가 필요</td><td><a href="https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector" target="_blank" rel="noopener">커넥터 설정</a></td></tr><tr><td>보내기는 관리자가 막을 수 있어요</td><td>쓰기 도구는 관리자가 항상 허용, 매번 묻기, 차단 중 선택</td><td><a href="https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector" target="_blank" rel="noopener">커넥터 설정</a></td></tr><tr><td>파일을 따로 보관하지 않아요, 단 대화엔 남아요</td><td>파일 내용은 캐시하지 않지만 도구 결과는 저장된 대화에 남음, 공유한 대화에는 응답이 보임</td><td><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide" target="_blank" rel="noopener">Claude 보안 가이드</a></td></tr><tr><td>90일 안 쓰면 저절로 만료</td><td>리프레시 토큰은 90일 미사용 시 만료</td><td><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide" target="_blank" rel="noopener">Claude 보안 가이드</a></td></tr><tr><td>언제든 끊을 수 있어요</td><td>claude.ai/customize/connectors/yours(내 커넥터)에서 연결 해제(Disconnect)</td><td><a href="https://support.claude.com/en/articles/15183774-connect-to-microsoft-365" target="_blank" rel="noopener">Microsoft 365에 연결하기</a></td></tr><tr><td>office.com 주소가 바뀌어요</td><td>M365 홈은 m365.cloud.microsoft로 옮겨지고 기존 주소는 자동으로 넘어감</td><td><a href="https://support.microsoft.com/en-us/office/what-is-cloud-microsoft-7ba4c8b9-d062-4444-84a5-fca6c3006d2b" target="_blank" rel="noopener">What is cloud.microsoft</a></td></tr><tr><td>OneDrive는 회사 클라우드 서랍</td><td>직장 또는 학교용 OneDrive 설명</td><td><a href="https://support.microsoft.com/en-us/office/what-is-onedrive-for-work-or-school-187f90af-056f-47c0-9656-cc0ddca7fdc2" target="_blank" rel="noopener">What is OneDrive for work or school</a></td></tr><tr><td>md는 표시를 붙인 메모</td><td>마크다운 기본 문법</td><td><a href="https://www.markdownguide.org/basic-syntax/" target="_blank" rel="noopener">Markdown Guide</a></td></tr><tr><td>저장소, main, 브랜치</td><td>GitHub 첫걸음 안내</td><td><a href="https://docs.github.com/en/get-started/start-your-journey/hello-world" target="_blank" rel="noopener">GitHub Hello World</a></td></tr><tr><td>GitHub로 웹페이지 공유</td><td>GitHub Pages 소개</td><td><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">GitHub Pages</a></td></tr></tbody></table></div><div class="warn">⚠️ <strong>말하지 않는 것:</strong> "절대 안전하다", "Claude는 아무것도 저장하지 않는다"는 말은 하지 않습니다. 공식 문서도 그렇게 말하지 않습니다.</div></div>
+<div id="page-script" class="page"><div class="hero"><span class="he">📜</span><div class="chapter-label">Scripts</div><h2>장별 설명 대본</h2><p>자습 매뉴얼의 각 절을 말로 설명할 때 쓰는 문장입니다. 질문과 답은 <strong>예상 질문과 답</strong>에 모았습니다. 외우지 말고 자기 말투로 바꿔 쓰세요.</p></div><div class="filter-row"><a class="filter-btn" style="text-decoration:none" href="#script" data-jump="s-d1">Day 1</a><a class="filter-btn" style="text-decoration:none" href="#script" data-jump="s-d2">Day 2</a><a class="filter-btn" style="text-decoration:none" href="#script" data-jump="s-d3">Day 3</a><a class="filter-btn" style="text-decoration:none" href="#script" data-jump="s-d4">Day 4</a><a class="filter-btn" style="text-decoration:none" href="#script" data-jump="s-d5">Day 5</a><a class="filter-btn" style="text-decoration:none" href="#script" data-jump="s-d6">Day 6</a><a class="filter-btn" style="text-decoration:none" href="#script" data-jump="s-d7">Day 7</a></div><div class="section-title" id="s-d1" style="margin-top:26px">Day 1 · 컴퓨터 기초</div><div class="section-sub"><span class="pri-badge">⭐ 속성 필수 (25분)</span> ⏱ 공부 약 40분 · 강의에서는 5분 안쪽으로 가볍게 · <a href="https://gywn000929-bot.github.io/claude-edu/manual.html#d1" target="_blank" rel="noopener">자습 매뉴얼에서 이 장 보기</a></div><div class="say"><div class="say-h">⏱ 30초로 설명하기</div><p>"계정은 출입증이고, 클라우드는 파일을 맡기는 은행이에요. 그래서 회사 계정으로 들어가면 어디서든 같은 메일, 같은 파일이 보여요."</p></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">1-1</span>계정과 로그인 = 출입증</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"계정은 <strong>출입증</strong>이라고 보시면 됩니다. 회사 메일 주소가 출입증 번호고, 비밀번호는 사진이에요."</p><p>"출입증마다 갈 수 있는 층이 다르잖아요. 본인 계정으로는 본인 메일만 열리고, 다른 분 메일은 안 열립니다. 이게 나중에 Claude 보안 얘기할 때 제일 중요한 바탕이에요."</p></div></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">1-2</span>클라우드 = 인터넷에 있는 창고</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"클라우드는 <strong>은행</strong>이라고 생각하시면 돼요. 파일을 장롱(내 PC)에 두면 여기서만 보이지만, 은행(OneDrive)에 맡기면 휴대폰이든 집이든 어디서나 꺼내 볼 수 있어요."</p></div></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">1-3</span>브라우저와 앱</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"브라우저는 TV예요. 주소창에 claude.ai라고 치는 건 채널 번호 누르는 거고요. 앱으로 쓰셔도, 브라우저로 쓰셔도 내용은 똑같습니다."</p></div></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">1-4</span>파일 · 폴더 · 확장자</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"파일 이름 끝의 점 뒤 글자가 <strong>봉투 라벨</strong>이에요. docx면 워드, xlsx면 엑셀, pdf면 인쇄본. 나중에 Claude가 md나 html 파일을 주면 '아 메모구나, 웹페이지구나' 하시면 됩니다."</p></div></div><div class="section-title" id="s-d2" style="margin-top:26px">Day 2 · 마이크로소프트 365</div><div class="section-sub"><span class="pri-badge">⭐ 속성 필수 (40분)</span> ⏱ 공부 약 50분 · 강의 10분 (PPT 3~4장) · <a href="https://gywn000929-bot.github.io/claude-edu/manual.html#d2" target="_blank" rel="noopener">자습 매뉴얼에서 이 장 보기</a></div><div class="say"><div class="say-h">⏱ 30초로 설명하기</div><p>"마이크로소프트 365는 회사 건물이에요. 우편함이 Outlook, 서랍이 OneDrive. Claude한테 회사 계정을 연결하면 서류를 밖으로 안 가져가고, 비서가 건물 안에서 찾아 줘요."</p></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">2-1</span>마이크로소프트 365 = 회사 건물</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"M365는 <strong>회사 건물 한 채</strong>예요. 우편실이 Outlook, 내 서랍이 OneDrive, 회의실이 Teams. 출입증, 즉 회사 계정 하나로 다 들어가요."</p><p>"그래서 PC에서 보든 휴대폰에서 보든 같은 메일, 같은 파일이 보이는 거예요."</p></div></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">2-2</span>Outlook = 우편함 + 탁상 달력</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"Outlook은 <strong>우편함이랑 탁상 달력</strong>이 붙어 있는 거예요. 회의 초대가 오면 수락만 눌러도 달력에 들어가요. 나중에 Claude한테 '이번 주 일정 정리해줘' 하면 이 달력을 보고 답해요."</p></div></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">2-3</span>OneDrive = 내 책상 서랍 (회사용 ≠ 개인용)</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"OneDrive는 <strong>회사가 준 내 서랍</strong>이에요. 집에서 쓰는 개인 OneDrive랑 이름만 같고 완전히 다른 서랍이에요. 업무 파일은 꼭 회사 서랍에 넣으셔야 해요. 그래야 Claude도 찾을 수 있고, 회사 보안도 걸려요."</p></div></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">2-4</span>Teams · SharePoint = 회의실과 공용 자료실</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"Teams는 <strong>회의실이자 단톡방</strong>이고, 거기 올린 파일은 뒤에 있는 <strong>부서 캐비닛</strong>(SharePoint)에 들어가요. 본인이 그 팀 멤버면 Claude도 그 캐비닛을 같이 찾아볼 수 있어요."</p></div></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">2-5</span>왜 굳이 "회사 계정"으로 Claude를 쓰나</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"개인 계정에 회사 파일을 올리면 <strong>회사 서류를 집에 가져가는 것</strong>과 같아요. 회사 계정으로 연결하면 서류는 회사에 그대로 두고, 비서가 회사 안에서 찾아보는 거예요."</p></div></div><div class="section-title" id="s-d3" style="margin-top:26px">Day 3 · Claude 첫걸음</div><div class="section-sub"><span class="pri-badge">⭐ 속성 필수 (35분)</span> ⏱ 공부 약 50분 · 강의 10분 · <a href="https://gywn000929-bot.github.io/claude-edu/manual.html#d3" target="_blank" rel="noopener">자습 매뉴얼에서 이 장 보기</a></div><div class="say"><div class="say-h">⏱ 30초로 설명하기</div><p>"Claude는 신입 비서예요. 말로 시키면 정리해 주는데, 가끔 틀리니까 숫자랑 날짜는 꼭 확인하시면 돼요."</p></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">3-1</span>AI 비서란 무엇인가</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"Claude는 <strong>엄청 똑똑한 신입사원</strong>이라고 보시면 돼요. 정리하고 글 쓰는 건 정말 빠른데, 우리 회사 사정은 모르고 가끔 그럴듯하게 틀려요. 그래서 시키는 건 Claude가, 최종 확인은 사용자가 하는 거예요."</p></div></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">3-2</span>로그인과 화면 둘러보기</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"화면은 카톡 대화방이랑 똑같아요. 아래 칸에 쓰고 Enter 누르시면 돼요. 주제가 바뀌면 왼쪽 위 <strong>새 채팅</strong>으로 새 방을 여시고요."</p></div></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">3-3</span>잘 부탁하는 법: 사람 비서에게 말하듯</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"부탁은 <strong>어디서, 무엇을, 어떤 모양으로, 주의할 점</strong> 네 조각이면 돼요. 마음에 안 들면 처음부터 다시 쓰지 마시고 '더 짧게', '표로' 이렇게 이어서 말씀하시면 됩니다."</p></div></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">3-4</span>파일 첨부해서 물어보기 (연결 없이)</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"파일 하나만 물어볼 땐 ＋ 눌러서 올리시면 돼요. 그런데 매번 올리는 게 번거롭고, 회사 파일을 밖으로 꺼내는 느낌이 있죠. 그래서 다음 시간에 배우는 게 <strong>회사 계정 연결</strong>이에요."</p></div></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">3-5</span>Claude도 틀린다 · 넣으면 안 되는 것</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"Claude 결과는 <strong>신입이 올린 초안</strong>이라고 보시면 돼요. 숫자, 날짜, 이름은 꼭 원문이랑 한 번 맞춰 보시고요. 비밀번호 같은 건 절대 넣지 않으시면 됩니다."</p></div></div><div class="section-title" id="s-d4" style="margin-top:26px">Day 4 · 연결과 보안</div><div class="section-sub"><span class="pri-badge">🔥 속성 최우선 (60분)</span> ⏱ 공부 약 60분 · 강의 15분 (가장 중요) · <a href="https://gywn000929-bot.github.io/claude-edu/manual.html#d4" target="_blank" rel="noopener">자습 매뉴얼에서 이 장 보기</a></div><div class="say"><div class="say-h">⏱ 30초로 설명하기</div><p>"Claude한테 회사 열쇠를 맡기는데, 그 열쇠는 본인 출입증과 똑같은 문만 열려요. 비밀번호는 안 주고, 언제든 돌려받을 수 있어요. 개인 메일은 맡긴 열쇠가 없어서 못 들어가요."</p></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">4-1</span>커넥터 = 비서에게 맡기는 열쇠</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"커넥터는 <strong>비서한테 맡기는 열쇠</strong>예요. 이 열쇠는 본인 출입증이랑 똑같은 문만 열려요. 본인이 못 여는 문은 비서도 못 열어요."</p></div></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">4-2</span>위임 권한: 비밀번호 대신 "출입 허가서"</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"비밀번호는 Claude한테 안 줘요. 마이크로소프트 화면에서 사용자가 직접 로그인하시면, Claude는 <strong>호텔 카드키</strong> 같은 걸 받아요. 본인 방만 열리는 카드키요. 그리고 언제든 무효로 만들 수 있어요."</p></div></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">4-3</span>볼 수 있는 것 vs 볼 수 없는 것</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"왼쪽은 본인의 <strong>회사 출입증으로 열리는 방</strong>, 오른쪽은 <strong>집 열쇠로 열리는 방</strong>이에요. Claude한테는 회사 출입증만 맡겼으니까 집 쪽(개인 메일, 카톡)은 들어갈 길이 없어요. 대신 회사 쪽은 본인이 열 수 있는 방이면 전부 들어갈 수 있어요."</p></div></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">4-4</span>안심 장치 4가지와 꼭 알아둘 점</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"제가 '절대 안전해요'라고는 말씀 못 드려요. 대신 <strong>회사가 통제할 수 있는 구조</strong>예요. 비밀번호 안 넘기고, 관리자가 승인하고, 보내기 전에는 확인받고, 언제든 끊을 수 있어요. 다만 Claude가 읽어 온 내용은 대화 기록에 남으니까 필요 없는 대화는 지우시면 돼요."</p></div></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">4-5</span>연결하기 · 끊기</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"처음 한 번만 회사 IT에서 허락해 주면, 그다음엔 커넥터 화면에서 <strong>추가</strong> 누르고 회사 계정으로 로그인하면 끝이에요. 그만 쓰고 싶으면 같은 곳에서 <strong>연결 해제</strong> 누르면 열쇠를 돌려받는 거예요."</p></div></div><div class="section-title" id="s-d5" style="margin-top:26px">Day 5 · 실전 자동화</div><div class="section-sub"><span class="pri-badge">⭐ 속성 필수 (35분, 실습 포함)</span> ⏱ 공부 약 50분 · 강의 15분 (실습 위주) · <a href="https://gywn000929-bot.github.io/claude-edu/manual.html#d5" target="_blank" rel="noopener">자습 매뉴얼에서 이 장 보기</a></div><div class="say"><div class="say-h">⏱ 30초로 설명하기</div><p>"'어제 메일 중 답장할 것만 표로, 보내지는 말고' 이렇게 말씀하시면 1분 안에 정리돼요. 보내는 건 본인이 직접 하시고요."</p></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">5-5</span>안전장치 문장 & 고쳐 가기</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"오늘 딱 하나만 기억하시면 돼요. <strong>'보내지는 말고'</strong>. 이걸 붙이면 초안만 받아서 본인이 보고 직접 보내시는 거예요."</p><p>"그리고 결과가 마음에 안 들면 '더 짧게', '표로' 이어서 말씀하시면 돼요."</p></div></div><div class="section-title" id="s-d6" style="margin-top:26px">Day 6 · 결과물 형식</div><div class="section-sub"><span class="pri-badge">💬 질문 대비 · 6-1·6-2·6-5</span> ⏱ 공부 약 50분 · 강의에서는 "형식을 지정해 달라고 하면 된다" 한 줄이면 충분 · <a href="https://gywn000929-bot.github.io/claude-edu/manual.html#d6" target="_blank" rel="noopener">자습 매뉴얼에서 이 장 보기</a></div><div class="say"><div class="say-h">⏱ 30초로 설명하기</div><p>"Claude 답에 #이나 ** 같은 기호가 보이면 서식 표시예요. 깔끔한 문서가 필요하면 '워드 파일로 줘' 하시면 돼요."</p></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">6-2</span>마크다운(.md) = 기호로 꾸미는 메모</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"이 기호를 외우실 필요는 없어요. Claude 답을 어디 붙였는데 <strong>#이나 ** 같은 기호</strong>가 보이면, '아 이게 서식 표시구나' 하시면 돼요. 깔끔하게 필요하면 '워드 파일로 줘' 하시면 됩니다."</p></div></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">6-3</span>아티팩트 = 대화 옆에 따로 만들어 주는 완성품</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"Claude가 오른쪽에 따로 띄워 주는 창이 <strong>아티팩트</strong>예요."</p></div></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">6-5</span>원하는 형식으로 달라고 하기</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"형식 이름만 말씀하세요. '워드로', '엑셀 표로', 'PDF로'. 그러면 파일로 만들어 줘요. 받으면 열어서 숫자만 한 번 확인하시고요."</p></div></div><div class="section-title" id="s-d7" style="margin-top:26px">Day 7 · GitHub 기초</div><div class="section-sub"><span class="pri-badge">💬 질문 대비 · 7-1·7-4·7-6</span> ⏱ 공부 약 50분 · 강의에서는 질문이 나올 때만 (2분) · <a href="https://gywn000929-bot.github.io/claude-edu/manual.html#d7" target="_blank" rel="noopener">자습 매뉴얼에서 이 장 보기</a></div><div class="say"><div class="say-h">⏱ 30초로 설명하기</div><p>"GitHub은 개발자들이 쓰는 서류철 보관소예요. 고칠 때마다 기록이 남아요. 다만 무료로 웹페이지를 올리면 누구나 볼 수 있는 공개 게시판이 되니까, 회사 자료는 안 올려요."</p></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">7-1</span>GitHub = 변경 이력이 남는 온라인 문서 창고</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"GitHub은 <strong>수정 이력이 다 남는 서류철 보관소</strong>예요. '최종, 진짜최종' 파일이 여러 개 생기는 대신, 파일 하나에 고친 기록이 쌓이는 거예요. 주로 개발자들이 쓰는데, 저도 웹페이지 자료를 올릴 때 써 봤어요."</p></div></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">7-4</span>브랜치(Branch)와 main = 원본 줄기와 연습용 사본</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>(질문이 나오면) "main은 <strong>원본 서류철</strong>이에요. 바로 고치면 위험하니까 사본을 만들어 고치고, 결재받아서 원본에 합치는 방식이에요."</p></div></div><div class="lesson" style="margin-top:14px"><h3><span class="ln">7-6</span>GitHub Pages = 저장소를 웹사이트로 게시</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>(질문이 나오면) "GitHub Pages는 <strong>게시판에 붙이는 기능</strong>이라 누구나 볼 수 있어요. 그래서 회사 자료는 거기 말고 OneDrive나 Teams로 공유해야 해요."</p></div></div></div>
+<div id="page-drill" class="page"><div class="hero"><span class="he">🗣️</span><div class="chapter-label">Explain it yourself</div><h2>설명 연습 카드</h2><p>읽은 것과 말할 수 있는 것은 다릅니다. 질문을 보고 <strong>먼저 소리 내어 답한 다음</strong> 모범 답을 여세요. 모범 답과 똑같을 필요는 없고, 핵심 한 문장이 들어가 있으면 됩니다. 꼬리 질문까지 답할 수 있으면 그 카드는 끝입니다.</p></div><div class="dr-top" id="dr-filter"></div><div id="dr-list"></div></div>
+<div id="page-accuracy" class="page"><div class="hero"><span class="he">🎯</span><div class="chapter-label">Say it right</div><h2>정확하게 말하기</h2><p>쉽게 말하려다 보면 사실과 다른 약속을 하게 됩니다. 교육생은 들은 대로 믿고 다른 분께 전하실 수 있으니, 아래 여덟 가지만큼은 오른쪽 문장으로 말하세요. 모두 2026년 12월 22일에 Claude 공식 문서로 다시 확인한 내용입니다.</p></div><div class="fix"><div class="fx-q">1. 보안의 핵심 문장</div><div class="fx-row"><div class="fx-no"><b>✗ 이렇게 말하면 틀릴 수 있어요</b>"회사 계정만 연결하면 제 건 안 털려요."</div><div class="fx-ok"><b>✓ 이렇게 말하세요</b>"회사 계정으로 연결하면 Claude가 닿는 범위가 그 회사 계정의 제 권한까지예요. 연결하지 않은 개인 메일이나 카톡은 닿을 길이 없어요."</div></div><div class="fx-why"><strong>왜:</strong> "안 털린다"는 보장하는 말이라 틀릴 수 있습니다. 확인된 사실은 <strong>범위</strong>입니다. 위임 권한이라 내 권한까지만 닿고, 연결하지 않은 서비스는 대상이 아닙니다. 어떤 서비스도 해킹 가능성이 0이라고는 말할 수 없습니다.</div></div><div class="fix"><div class="fx-q">2. 회사 안의 자료</div><div class="fx-row"><div class="fx-no"><b>✗ 이렇게 말하면 틀릴 수 있어요</b>"회사 계정이니까 안전해요."</div><div class="fx-ok"><b>✓ 이렇게 말하세요</b>"회사 계정 안에서 제가 열 수 있는 건 Claude도 다 열 수 있어요. 제 메일함에 있는 민감한 메일도 포함이에요."</div></div><div class="fx-why"><strong>왜:</strong> 범위가 좁다는 뜻이지 내용이 덜 민감하다는 뜻이 아닙니다. 전 직원 공개 문서, 공유받은 폴더, 공유 메일함도 권한이 있으면 포함됩니다.</div></div><div class="fix"><div class="fx-q">3. 저장 여부</div><div class="fx-row"><div class="fx-no"><b>✗ 이렇게 말하면 틀릴 수 있어요</b>"Claude는 아무것도 저장 안 해요."</div><div class="fx-ok"><b>✓ 이렇게 말하세요</b>"메일함을 통째로 복사해 두지는 않아요. 그런데 Claude가 읽어 온 내용은 그 대화 기록에 남아요. 필요 없는 대화는 지우면 돼요."</div></div><div class="fx-why"><strong>왜:</strong> 공식 문서의 표현은 "필요할 때 가져오고 파일 내용을 캐시하지 않는다"와 "저장된 채팅에 포함된 결과는 보관된다" 두 가지입니다. 둘 다 말해야 정확합니다.</div></div><div class="fix"><div class="fx-q">4. 메일 보내기</div><div class="fx-row"><div class="fx-no"><b>✗ 이렇게 말하면 틀릴 수 있어요</b>"Claude는 메일을 못 보내요." 또는 "허용을 눌러야만 보내져요."</div><div class="fx-ok"><b>✓ 이렇게 말하세요</b>"보내는 기능이 있어요. 기본은 보내기 전에 확인을 받고, 회사가 그 기능을 막아 둘 수도 있어요. 저는 '보내지는 말고 초안만'이라고 부탁해요."</div></div><div class="fx-why"><strong>왜:</strong> 쓰기 기능(보내기, 일정 만들기, 파일 고치기, Teams 메시지)은 실제로 있습니다. 확인을 받는지는 회사 관리자 설정과 사용 방식에 따라 달라서 단정하면 틀릴 수 있습니다.</div></div><div class="fix"><div class="fx-q">5. 개인 계정</div><div class="fx-row"><div class="fx-no"><b>✗ 이렇게 말하면 틀릴 수 있어요</b>"개인 계정은 절대 연결이 안 돼요."</div><div class="fx-ok"><b>✓ 이렇게 말하세요</b>"마이크로소프트 계정은 한 번에 하나만 연결돼요. 회사 계정을 연결해 두면 개인 계정은 같이 안 붙어요."</div></div><div class="fx-why"><strong>왜:</strong> 개인용 Claude 요금제에서는 개인 마이크로소프트 계정을 연결하는 선택지가 있습니다. "안 된다"가 아니라 "내가 연결하지 않았다"가 정확합니다.</div></div><div class="fix"><div class="fx-q">6. 비밀번호</div><div class="fx-row"><div class="fx-no"><b>✗ 이렇게 말하면 틀릴 수 있어요</b>"Claude가 제 비밀번호를 안전하게 보관해요."</div><div class="fx-ok"><b>✓ 이렇게 말하세요</b>"비밀번호는 Claude한테 가지 않아요. 마이크로소프트 화면에만 입력하고, Claude는 허가증만 받아요."</div></div><div class="fx-why"><strong>왜:</strong> 보관하는 것이 아니라 처음부터 받지 않습니다. 이 차이가 OAuth의 핵심입니다.</div></div><div class="fix"><div class="fx-q">7. 다른 직원 자료</div><div class="fx-row"><div class="fx-no"><b>✗ 이렇게 말하면 틀릴 수 있어요</b>"다른 사람 건 아무것도 못 봐요."</div><div class="fx-ok"><b>✓ 이렇게 말하세요</b>"제가 원래 못 여는 건 Claude도 못 열어요. 반대로 누가 저한테 공유해 준 파일은 볼 수 있어요."</div></div><div class="fx-why"><strong>왜:</strong> 기준은 "남의 것이냐"가 아니라 "내 권한이 있느냐"입니다.</div></div><div class="fix"><div class="fx-q">8. Claude의 답</div><div class="fx-row"><div class="fx-no"><b>✗ 이렇게 말하면 틀릴 수 있어요</b>"Claude가 정리한 거니까 맞아요."</div><div class="fx-ok"><b>✓ 이렇게 말하세요</b>"Claude가 정리한 초안이에요. 숫자, 날짜, 이름은 제가 원문이랑 맞춰 봤어요."</div></div><div class="fx-why"><strong>왜:</strong> AI는 그럴듯하게 틀릴 수 있습니다. 확인은 사람이 한다는 말을 꼭 붙입니다.</div></div><div class="say"><div class="say-h">🎤 한 문장으로 줄이면</div><p>"Claude는 <strong>제가 연결해 준 회사 계정의, 제 권한 안에서만</strong> 움직여요. 그 안에서는 다 볼 수 있고, 그 밖은 닿을 길이 없어요. 읽어 온 내용은 대화에 남으니까 필요 없으면 지우고, 보내는 건 제가 확인하고 해요."</p></div><div class="next-row"><button class="next-btn ghost" type="button" data-go="drill">← 설명 연습 카드</button><button class="next-btn" type="button" data-go="lecture">강의 진행안 →</button></div></div>
+<div id="page-lecture" class="page"><div class="hero"><span class="he">🎤</span><div class="chapter-label">Hands-on Run-sheet</div><h2>강의 진행안 (60분 · 교육생이 직접 해보기)</h2><p>목표는 보여 드리는 것이 아니라 <strong>교육생이 혼자서도 Claude를 쓸 수 있게 되는 것</strong>입니다. 그래서 60분 가운데 52분은 교육생이 키보드를 잡고, 강사는 옆에서 돕습니다. 설명은 중간에 8분만 합니다. 따라 해서 결과는 나왔는데 왜 되는지는 모르고 지나가기 쉽습니다. 그래서 기초 따라 하기는 줄이고 <strong>"방금 한 것이 무엇이고 왜 되는가"를 Claude에게 묻는 법</strong>에 시간을 씁니다.</p></div><div class="before3"><h4>📋 강의 전에 강사가 확인할 3가지 (답이 회사마다 다릅니다)</h4><ol><li><strong>회사가 쓰는 Claude 요금제</strong>가 무엇인가요? 회사용(Team·Enterprise)인지, 각자 가입한 개인용(Free·Pro·Max)인지에 따라 관리자가 통제할 수 있는 범위가 달라집니다.</li><li><strong>IT 관리자가 Microsoft 365 커넥터를 승인</strong>했나요? 승인 전에는 연결 단계에서 오류가 납니다.</li><li><strong>쓰기 기능</strong>(메일 보내기, 일정 만들기 등)이 우리 회사에서는 켜져 있나요, 막혀 있나요? 이 답에 따라 "Claude가 메일을 보낼 수 있어요?"의 대답이 바뀝니다.</li></ol><p style="font-size:14px;color:#6b5a1e;margin-top:6px">모르면 강의에서는 "이 부분은 회사 설정에 따라 달라서 IT팀에 확인해 알려드릴게요"라고 말하면 됩니다.</p></div><div class="goal-box"><h4>🎯 끝났을 때 이 다섯 가지가 되면 성공</h4><ol><li>교육생이 혼자 claude.ai를 열고 <strong>새 대화</strong>를 시작한다</li><li>메일 내용을 붙여넣거나 파일을 올려서 <strong>부탁 한 번, 고쳐 달라는 말 한 번</strong>을 한다</li><li>따라 해 본 것(bat 파일 등)을 Claude에게 물어서 <strong>무엇을 하는지 본인 말로 설명한다</strong></li><li>결과를 복사해서 메일이나 문서에 옮기고, <strong>숫자·날짜·이름은 원문과 맞춰 본다</strong></li><li>회사 계정을 연결하면 <strong>어디까지 보이는지</strong> 한 문장으로 말한다</li></ol><div class="meta">내일 아침 교육생이 한 장 요약만 보고 혼자 한 번 더 성공하면 강의는 제 역할을 한 것입니다.</div></div><div class="section-title">🤝 옆에서 돕는 규칙 5가지</div><div class="card-grid"><div class="card"><h4>1. 마우스와 키보드는 교육생 것</h4><p>급해도 대신 누르지 않습니다. 손가락으로 화면을 가리키며 "여기 ＋ 버튼이요"라고만 말합니다.</p></div><div class="card"><h4>2. 10초 기다리기</h4><p>막히셔도 바로 답을 말하지 않고 속으로 열까지 셉니다. 혼자 찾은 버튼은 내일도 찾으십니다.</p></div><div class="card"><h4>3. 틀려도 그대로 보내기</h4><p>오타가 있어도, 부탁이 어설퍼도 그대로 보내게 둡니다. "더 짧게"처럼 이어서 고치는 것이 진짜 사용법입니다.</p></div><div class="card"><h4>4. 설명은 성공한 다음에</h4><p>먼저 해 보고, 되고 나서 "방금 하신 게 이거예요"라고 이름을 붙입니다. 용어를 먼저 말하지 않습니다.</p></div><div class="card"><h4>5. 교육생 업무로 바꾸기</h4><p>예시가 끝날 때마다 "맡고 계신 일 중에 이거랑 비슷한 게 뭐예요?"라고 묻고, 마지막 실습은 그 일로 합니다.</p></div></div><div class="section-title" style="margin-top:8px">⏱️ 시간표</div><div class="section-sub">실습 ①~③은 연결 승인이 없어도 됩니다. 그래서 먼저 합니다. 실습 ④만 회사 계정 연결이 필요합니다.</div><div class="tbl-wrap"><table><thead><tr><th>시간</th><th>순서</th><th>교육생이 하는 일</th><th>강사가 하는 말</th><th>성공 기준</th></tr></thead><tbody><tr class="run-row" data-seg><td>0~4분</td><td>시작 · 로그인</td><td>claude.ai를 열고 로그인, 새 대화 열기</td><td>"오늘은 제가 설명하는 날이 아니라 직접 해 보시는 날이에요. 발주서 메일 bat 예시도 오늘 같이 뜯어볼게요."</td><td>입력창에 커서가 깜빡인다</td></tr><tr class="run-row" data-seg><td>4~14분</td><td>실습 ① 메일 정리와 답장 초안</td><td>예시 메일 3통을 붙여넣고 정리 부탁 → 답장 초안 → 말투 고치기 → Outlook 새 메일에 붙이기</td><td>"자료를 주고, 부탁하고, 마음에 안 들면 이어서 말하면 돼요. 보내는 건 직접 하세요."</td><td>표와 초안이 나오고, 고쳐 달라는 말이 통한다</td></tr><tr class="run-row" data-seg><td>14~29분</td><td>실습 ② bat 파일 이해하기</td><td>발주서 메일 임시저장 예시를 붙여넣고 한 줄씩 설명 듣기 → Save를 Send로 바꾸면 어떻게 될지 먼저 말해 보고 확인 → 본인 말로 설명하기</td><td>"따라 하면 결과는 나와요. 오늘은 그게 왜 되는지를 Claude한테 물어볼게요."</td><td>내용 정하기 → 메일 만들기 → 채우기 → 임시저장, 그리고 왜 보내지 않고 멈추는지를 본인 말로 말한다</td></tr><tr class="run-row" data-seg><td>29~35분</td><td>실습 ③ 파일 올려서 물어보기</td><td>＋ 버튼으로 입고현황 파일 올리기 → 지연 건만 표로 → 원본과 숫자 맞춰 보기</td><td>"Claude 답이 맞는지 원본 두 줄만 같이 확인해 볼게요."</td><td>지연·미입고 4건을 찾고, 원본과 대조했다</td></tr><tr class="run-row" data-seg><td>35~43분</td><td>설명 8분: 연결하면 달라지는 것, 어디까지 보이나</td><td>듣고 질문하기 (PPT 5~8장 또는 한 장 요약 뒷면)</td><td>"지금까지는 복사해서 붙였죠. 회사 계정을 연결하면 Claude가 직접 찾아 읽어요. 대신 제 권한 안에서만요."</td><td>"내가 볼 수 있는 것만 본다"를 교육생 말로 한 번</td></tr><tr class="run-row" data-seg><td>43~52분</td><td>실습 ④ 연결하고 내 메일로</td><td>커넥터 화면에서 Microsoft 365 연결 → "보내지는 말고"를 붙여 내 메일 정리 부탁</td><td>"로그인은 마이크로소프트 화면에서 하세요. 비밀번호는 Claude한테 안 가요."</td><td>내 실제 메일로 표가 나온다 (승인이 없으면 실습모드로 화면만 보고 넘어가기)</td></tr><tr class="run-row" data-seg><td>52~58분</td><td>실습 ⑤ 혼자 해보기</td><td>한 장 요약만 보고, 교육생 업무 하나를 처음부터 끝까지</td><td>(말하지 않기. 물으실 때만 한 장 요약의 몇 번을 보시라고 하기)</td><td>강사 도움 없이 결과를 얻는다</td></tr><tr class="run-row" data-seg><td>58~60분</td><td>마무리</td><td>내일 아침에 할 한 가지 정하기</td><td>"내일 출근하시면 한 장 요약 보고 메일 정리 한 번만 해 보세요. 막히면 저 부르시고요."</td><td>내일 할 일을 교육생이 직접 말한다</td></tr></tbody></table></div><div class="timer" id="timer"><div class="t-now"><span id="t-clock">00:00</span><span id="t-seg">▶ 강의 시작을 누르면 지금 할 순서를 알려 줍니다</span></div><div class="t-bar"><div id="t-fill"></div></div><div class="t-btns"><button type="button" class="next-btn" id="t-start">▶ 강의 시작</button><button type="button" class="next-btn ghost" id="t-reset">↺ 처음으로</button></div></div><div class="tip">💡 <strong>시간이 모자라면</strong> 실습 ③을 빼고, 그래도 모자라면 실습 ①의 답장 초안을 줄입니다. <strong>실습 ② bat 이해하기와 실습 ⑤ 혼자 해보기는 빼지 않습니다.</strong> 이 두 가지가 오늘의 목표입니다.</div><div class="section-title" style="margin-top:20px">🧪 순서별 진행 방법과 대본</div><h3 style="margin:14px 0 6px">시작 (0~4분)</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"오늘은 제가 설명하는 시간이 아니에요. <strong>직접 세 번 성공해 보시는 시간</strong>이에요. 저는 옆에서 어디를 누르는지만 알려 드릴게요. 틀려도 아무 일도 안 생기니까 편하게 눌러 보세요."</p></div><p style="margin:8px 0 0">교육생이 주소창에 <span class="mono">claude.ai</span>를 입력하고 로그인한 뒤 새 채팅을 엽니다.</p><h3 style="margin:14px 0 6px">실습 ① 메일 정리 (4~9분 · 연결 없이 됨)</h3><div class="steps"><div class="step"><div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div><div class="step-body"><h4>예시 메일 복사</h4><p>아래 상자의 <strong>복사</strong> 버튼을 누르거나, 교육생 노트북에 옮겨 둔 <span class="mono">실습용_예시메일.txt</span>를 열어 전체 선택(Ctrl+A) 후 복사(Ctrl+C)합니다.</p></div></div><div class="step"><div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div><div class="step-body"><h4>Claude 입력창에 붙여넣기</h4><p>입력창을 한 번 누르고 Ctrl+V. 긴 글은 첨부 조각처럼 보일 수 있는데 정상입니다.</p></div></div><div class="step"><div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div><div class="step-body"><h4>그 밑에 부탁 쓰기</h4><p><span class="mono">위 메일 3통 중에서 내가 답장해야 하는 것만 골라서 보낸 사람, 용건, 마감일을 표로 정리해줘.</span></p></div></div><div class="step"><div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div><div class="step-body"><h4>한 번 고쳐 달라고 하기</h4><p><span class="mono">마감이 빠른 순서로 다시 정리해줘.</span> 또는 <span class="mono">더 짧게.</span></p></div></div><div class="step"><div class="step-left"><div class="step-num">5</div><div class="step-line"></div></div><div class="step-body"><h4>이름 붙여 주기</h4><p>"방금 하신 게 전부예요. <strong>자료를 주고, 부탁하고, 마음에 안 들면 이어서 말하기.</strong>"</p></div></div></div><div class="copy-box"><div class="copy-h"><span>📋 실습용 예시 메일 3통 (모두 꾸며 낸 내용)</span><button type="button" class="next-btn" data-copyel="ex-mails">복사</button></div><pre id="ex-mails">[실습용 예시 메일 3통] 모두 꾸며 낸 내용입니다. 실제 회사, 사람과 관계없습니다.
+
+────────────────────────
+메일 1
+보낸 사람: 한빛상사 김도윤 대리
+받은 날짜: 12월 22일(화) 오전 9:12
+제목: [한빛상사] 12월 4주차 납품 일정 변경 요청
+
+담당자님, 안녕하세요. 한빛상사 김도윤입니다.
+12월 24일(목) 납품 예정이던 포장 박스 2,000개 건으로 연락드립니다.
+원자재 입고가 늦어져 24일에는 1,200개만 먼저 납품하고,
+나머지 800개는 12월 29일(화)에 납품해도 될지 여쭙니다.
+가능 여부를 12월 23일(수) 오후 3시까지 회신 부탁드립니다.
+감사합니다.
+
+────────────────────────
+메일 2
+보낸 사람: 총무팀 박서연 주임
+받은 날짜: 12월 22일(화) 오전 10:40
+제목: [총무팀] 2027년 1분기 사무용품 신청 안내
+
+안녕하세요. 총무팀입니다.
+2027년 1분기 사무용품 신청서를 1월 15일(금)까지 제출해 주시기 바랍니다.
+제출 서류: 부서별 사무용품 신청서 1부
+제출 방법: 총무팀 공유 폴더에 올리기
+문의: 내선 1234
+
+────────────────────────
+메일 3
+보낸 사람: 구매팀 이준호 팀장
+받은 날짜: 12월 22일(화) 오후 1:05
+제목: 1월 구매 계획 회의 일정 확인
+
+담당자님, 1월 구매 계획 회의를 1월 6일(수) 오전 10시 3층 회의실에서 하려고 합니다.
+참석 가능하신지 이번 주 금요일까지 알려 주세요.
+회의 전에 12월 입고 지연 현황을 한 장으로 정리해서 가져와 주시면 좋겠습니다.
+</pre></div><div class="note">✅ <strong>정답 확인용:</strong> 답장이 필요한 것은 메일 1(한빛상사, 12월 23일 오후 3시까지)과 메일 3(이준호 팀장, 이번 주 금요일까지)입니다. 메일 2는 답장이 아니라 신청서 제출(1월 15일까지)입니다. Claude가 메일 2를 어떻게 다뤘는지 같이 보면 "확인은 사람이 한다"를 자연스럽게 말할 수 있습니다.</div><h3 style="margin:18px 0 6px">실습 ① 이어서: 답장 초안 받기 (9~14분)</h3><div class="steps"><div class="step"><div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div><div class="step-body"><h4>같은 대화에서 이어서 부탁</h4><p><span class="mono">메일 1에 답장 초안을 써줘. 1,200개 먼저 받고 나머지 800개는 12월 29일에 받는 걸로 수락하되, 29일은 꼭 지켜 달라는 말을 정중하게 넣어줘.</span></p></div></div><div class="step"><div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div><div class="step-body"><h4>말투 고치기</h4><p><span class="mono">조금 더 짧고 부드럽게.</span></p></div></div><div class="step"><div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div><div class="step-body"><h4>복사해서 Outlook에 붙이기</h4><p>답 아래의 복사 버튼을 누르고, Outlook에서 새 메일을 열어 붙여넣습니다. <strong>보내기는 누르지 않고 닫습니다.</strong></p></div></div><div class="step"><div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div><div class="step-body"><h4>이름 붙여 주기</h4><p>"Claude는 초안까지, 보내는 건 사람. 이 순서만 지키면 사고가 안 나요."</p></div></div></div><h3 style="margin:18px 0 6px">실습 ② bat 파일 이해하기: 발주서 메일 임시저장 (14~29분 · 연결 없이 됨 · 실행하지 않음)</h3><div class="deep"><div class="deep-h">🔎 강사 참고 · 왜 이렇게 되는가</div><strong>강사 예습 5분: bat 파일이란.</strong> bat(배치) 파일은 윈도우 명령어를 순서대로 적어 둔 <strong>메모장 파일</strong>입니다. 이름이 .bat으로 끝나고, 더블클릭하면 컴퓨터가 위에서부터 한 줄씩 그대로 실행합니다. 사람이 매번 손으로 하던 일을 적어 둔 <strong>업무 절차서</strong>를 컴퓨터가 대신 읽고 따라 하는 것입니다.<strong>bat은 보통 "시작 버튼" 역할만 합니다.</strong> 메일을 만드는 것처럼 복잡한 일은 bat이 직접 하기 어려워서, 다른 파일(파워셸 .ps1, 파이썬 .py, .vbs 등)을 불러 일을 시키는 경우가 많습니다. 아래 예시도 그런 구조로 만들었습니다. <strong>교육생이 따로 쓰는 bat 파일이 있다면 어떤 구조인지는 열어 보기 전에는 알 수 없으니</strong> 단정하지 말고 함께 열어 확인합니다.<strong>전체 흐름 네 단계.</strong> ① 메일에 넣을 내용을 정한다 → ② Outlook에 새 메일을 만든다 → ③ 받는 사람, 제목, 본문, 첨부를 채운다 → ④ <strong>임시 보관함에 저장하고 멈춘다.</strong> 보내기는 사람이 확인한 뒤 직접 누릅니다. 받는 사람이나 금액이 틀린 발주서가 자동으로 나가면 되돌릴 수 없기 때문입니다. 이것은 Claude에게 "보내지는 말고"라고 부탁하는 것과 같은 원칙입니다.<strong>따라 하기와 이해의 차이.</strong> 누가 준 내용을 붙여넣어 실행하면 결과는 나오지만, 어느 줄이 무슨 일을 했는지 모르면 고칠 수도 없고 위험한지도 알 수 없습니다. 오늘 실습은 bat 문법을 배우는 것이 아니라 <strong>모르는 것을 Claude에게 물어 이해하는 방법</strong>을 익히는 것입니다.</div><div class="copy-box"><div class="copy-h"><span>📋 실습용 예시: 발주서 메일 임시저장 (꾸며 낸 내용 · 보내는 명령 없음)</span><button type="button" class="next-btn" data-copyel="ex-bat">복사</button></div><pre id="ex-bat" style="font-family:ui-monospace,Consolas,monospace">[실습용 예시] 발주서 메일을 만들어 Outlook 임시 보관함에 저장하는 bat
+거래처, 주소, 품목은 모두 꾸며 낸 내용입니다. 읽고 이해하기 위한 예시이며 메일을 보내는 명령은 들어 있지 않습니다.
+
+━━━━ 파일 1: 발주서_메일_임시저장.bat ━━━━
+@echo off
+rem 발주서 메일을 만들어 Outlook 임시 보관함에 저장합니다. 보내지는 않습니다.
+powershell -NoProfile -File &quot;%~dp0발주서_메일.ps1&quot;
+echo 임시 보관함에 저장했습니다. Outlook에서 확인한 뒤 직접 보내세요.
+pause
+
+━━━━ 파일 2: 발주서_메일.ps1 ━━━━
+# 1) 메일에 들어갈 내용
+$to      = &quot;order@hanbit.example&quot;
+$subject = &quot;[발주서] PO-1211 포장 박스(대) 2,000개 / 납기 1월 8일&quot;
+$body    = &quot;안녕하세요. 발주서를 보내 드립니다. 납기일 확인 후 회신 부탁드립니다.&quot;
+$attach  = &quot;$PSScriptRoot\발주서_PO-1211.xlsx&quot;
+
+# 2) Outlook에 새 메일 만들기
+$outlook = New-Object -ComObject Outlook.Application
+$mail    = $outlook.CreateItem(0)
+
+# 3) 메일 채우기
+$mail.To      = $to
+$mail.Subject = $subject
+$mail.Body    = $body
+$mail.Attachments.Add($attach)
+
+# 4) 임시 보관함에 저장 (보내는 명령 Send는 쓰지 않습니다)
+$mail.Save()
+</pre></div><div class="tbl-wrap"><table><thead><tr><th>줄</th><th>쉬운 말로</th></tr></thead><tbody><tr><td><span class="mono">@echo off</span> / <span class="mono">rem …</span> / <span class="mono"># …</span></td><td>화면을 깔끔하게 하는 설정, 그리고 사람이 읽으라고 적은 메모. 컴퓨터는 메모를 건너뜁니다</td></tr><tr><td><span class="mono">powershell … -File "…ps1"</span></td><td>bat이 하는 실제 일은 이 한 줄입니다. 옆에 있는 파워셸 파일을 실행하라는 뜻이고, <span class="mono">%~dp0</span>은 "이 bat 파일이 있는 폴더"입니다</td></tr><tr><td><span class="mono">$to = …</span> <span class="mono">$subject = …</span></td><td>받는 사람, 제목, 본문, 첨부 파일 위치에 <strong>이름표</strong>를 붙여 둠. 내용을 바꿀 때는 이 네 줄만 고치면 됩니다</td></tr><tr><td><span class="mono">New-Object -ComObject Outlook.Application</span></td><td>PC에 설치된 Outlook 프로그램을 불러옴</td></tr><tr><td><span class="mono">CreateItem(0)</span></td><td>새 메일 한 통을 만듦. 0은 "메일"이라는 뜻의 번호입니다</td></tr><tr><td><span class="mono">$mail.To = $to</span> 등</td><td>위에서 정한 내용을 새 메일의 받는 사람, 제목, 본문 칸에 채움. Attachments.Add는 첨부</td></tr><tr><td><span class="mono">$mail.Save()</span></td><td><strong>임시 보관함에 저장.</strong> 여기서 끝납니다. Send가 없으므로 메일은 나가지 않습니다</td></tr><tr><td><span class="mono">echo …</span> / <span class="mono">pause</span></td><td>끝났다는 안내를 보여 주고, 아무 키나 누를 때까지 창을 닫지 않고 기다림</td></tr></tbody></table></div><div class="steps"><div class="step"><div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div><div class="step-body"><h4>붙여넣고 묻기</h4><p>예시를 복사해 붙여넣고: <span class="mono">이 두 파일이 무슨 일을 하는지 한 줄씩 쉬운 말로 설명해줘. 실행하면 내 PC와 Outlook에서 무엇이 바뀌는지도 알려줘.</span></p></div></div><div class="step"><div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div><div class="step-body"><h4>먼저 예상하고 확인하기</h4><p>강사가 묻습니다. "맨 마지막 줄의 Save를 Send로 바꾸면 어떻게 될까요?" 교육생이 먼저 말한 뒤 Claude에 확인: <span class="mono">마지막 줄의 Save를 Send로 바꾸면 어떻게 달라져? 왜 Save로 해 두는 게 안전해?</span></p></div></div><div class="step"><div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div><div class="step-body"><h4>한 줄 고쳐 달라고 하기</h4><p><span class="mono">참조(CC)에 team@hanbit.example 을 넣는 줄을 추가해줘. 추가한 줄이 무슨 뜻인지도 설명해줘.</span></p></div></div><div class="step"><div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div><div class="step-body"><h4>실행 전에 조심할 점 묻기</h4><p><span class="mono">이 파일을 실행하기 전에 확인해야 할 점이나 잘못될 수 있는 점이 있어?</span> (첨부 파일이 그 자리에 없으면 오류가 난다는 점, 받는 사람 주소를 확인해야 한다는 점이 나오면 좋습니다)</p></div></div><div class="step"><div class="step-left"><div class="step-num">5</div><div class="step-line"></div></div><div class="step-body"><h4>본인 말로 설명하기</h4><p>교육생이 Claude 답을 가리고 전체 흐름을 네 단계로 말합니다. 그다음 입력: <span class="mono">내가 이해한 게 맞는지 봐줘. (본인 설명)</span></p></div></div><div class="step"><div class="step-left"><div class="step-num">6</div><div class="step-line"></div></div><div class="step-body"><h4>이름 붙여 주기</h4><p>"모르는 걸 만났을 때 물을 세 가지예요. <strong>이게 뭘 하는 거야, 여기를 바꾸면 어떻게 돼, 실행 전에 조심할 건 뭐야.</strong>"</p></div></div></div><div class="note">✅ <strong>정답 확인용:</strong> bat은 파워셸 파일을 실행하고, 파워셸 파일은 Outlook에 새 메일을 만들어 받는 사람, 제목, 본문, 첨부를 채운 뒤 임시 보관함에 저장합니다. 메일은 나가지 않습니다. Save를 Send로 바꾸면 확인 없이 바로 발송됩니다. 참조를 넣는 줄은 보통 <span class="mono">$mail.CC = "team@hanbit.example"</span>로 나옵니다.</div><div class="tip">💡 <strong>교육생이 쓰는 bat 파일이 있다면 그 파일로 해 보기.</strong> 본인 bat 파일을 마우스 오른쪽 버튼 → 편집(또는 메모장)으로 엽니다. 안에서 다른 파일(.ps1, .py, .vbs 등)을 부르고 있으면 그 파일도 열어 함께 붙여넣고 같은 세 질문을 합니다. 붙여넣기 전에 실제 거래처 주소, 단가, 비밀번호가 들어 있는지 보고, 회사 규정이 허용하지 않으면 지우거나 가짜 값으로 바꿉니다.</div><div class="warn">⚠️ <strong>이 예시는 읽고 이해하기 위한 것이며, 이 환경에서 실행해 확인하지는 못했습니다.</strong> 실습 중에는 실행하지 않습니다. 회사 PC에서 스크립트 실행이 막혀 있을 수 있고, 새 Outlook에서는 이 방식이 동작하지 않을 수 있습니다. 출처를 모르는 bat은 더블클릭하지 말고 먼저 열어서 읽습니다.</div><h3 style="margin:18px 0 6px">실습 ③ 파일 올려서 물어보기 (29~35분 · 연결 없이 됨)</h3><div class="steps"><div class="step"><div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div><div class="step-body"><h4>파일 올리기</h4><p>입력창 왼쪽 아래 <strong>＋</strong> 버튼 → <strong>파일 또는 사진 추가(Add files or photos)</strong> → <span class="mono">실습용_12월_입고현황.csv</span> 선택. 파일을 대화창에 끌어다 놓아도 됩니다.</p></div></div><div class="step"><div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div><div class="step-body"><h4>부탁하기</h4><p><span class="mono">이 파일에서 제때 다 들어오지 않은 건만 골라서 발주번호, 품목, 거래처, 모자란 수량을 표로 정리해줘.</span></p></div></div><div class="step"><div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div><div class="step-body"><h4>원본과 맞춰 보기</h4><p>파일을 엑셀로 열어 두 줄만 대조합니다. 정답은 PO-1202(지연 입고), PO-1204(200개 부족), PO-1206(지연 입고), PO-1209(500개 미입고) 4건입니다. PO-1207은 아직 예정일 전입니다.</p></div></div><div class="step"><div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div><div class="step-body"><h4>한 번 더</h4><p><span class="mono">팀장님께 보고할 한 장 요약으로 바꿔줘.</span></p></div></div><div class="step"><div class="step-left"><div class="step-num">5</div><div class="step-line"></div></div><div class="step-body"><h4>이름 붙여 주기</h4><p>"Claude가 틀릴 때도 있어서, 숫자랑 날짜는 이렇게 원본이랑 맞춰 보는 거예요."</p></div></div></div><div class="tip">💡 연습 파일을 <strong>CSV</strong>로 만든 이유: 공식 문서에 따르면 엑셀(xlsx) 파일을 올리려면 계정에서 "코드 실행 및 파일 생성" 기능이 켜져 있어야 합니다. CSV, PDF, 워드(docx), txt는 그대로 올라갑니다. 파일 하나는 500MB까지, 대화 하나에 20개까지입니다 (2026년 12월 22일 확인).</div><h3 style="margin:18px 0 6px">설명 8분: 연결하면 달라지는 것 (35~43분)</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"지금까지는 메일을 복사해서 붙이고, 파일을 올렸죠. 회사 계정을 연결해 두면 그럴 필요 없이 <strong>Claude가 제 메일함과 OneDrive에서 직접 찾아 읽어요.</strong>"</p></div><div class="steps"><div class="step"><div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div><div class="step-body"><h4>내가 볼 수 있는 것만 봐요</h4><p>"제가 못 여는 다른 직원 메일은 Claude도 못 열어요. 반대로 회사 계정 안에서 제가 열 수 있는 건 다 볼 수 있어요."</p></div></div><div class="step"><div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div><div class="step-body"><h4>연결하지 않은 건 닿을 길이 없어요</h4><p>"마이크로소프트 계정은 한 번에 하나만 연결돼요. 개인 메일이나 카톡은 대상이 아니에요."</p></div></div><div class="step"><div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div><div class="step-body"><h4>비밀번호는 Claude한테 가지 않아요</h4><p>"마이크로소프트 화면에만 입력하고, Claude는 허가증만 받아요."</p></div></div><div class="step"><div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div><div class="step-body"><h4>읽어 온 내용은 그 대화에 남아요</h4><p>"메일함을 통째로 복사해 두지는 않지만, 필요 없는 대화는 지우면 돼요."</p></div></div><div class="step"><div class="step-left"><div class="step-num">5</div><div class="step-line"></div></div><div class="step-body"><h4>보내기는 내가 해요</h4><p>"보내는 기능은 있지만 기본은 확인을 받고, 회사가 막아 둘 수도 있어요. <strong>보내지는 말고</strong>를 붙여서 초안까지만 시키면 돼요."</p></div></div><div class="step"><div class="step-left"><div class="step-num">6</div><div class="step-line"></div></div><div class="step-body"><h4>언제든 끊을 수 있어요</h4><p>"내 커넥터 화면(claude.ai/customize/connectors/yours)에서 연결 해제를 누르면 돼요."</p></div></div></div><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p><strong>꼭 덧붙일 말:</strong> "절대 안전하다는 건 아니에요. 다만 <strong>회사가 통제할 수 있는 구조</strong>라는 게 핵심이에요."</p></div><div class="tip">💡 이 8분만 강사가 말하는 시간입니다. 더 물으시면 <strong>정확하게 말하기</strong> 페이지의 오른쪽 문장으로 답하고, PPT는 5~8장만 넘깁니다.</div><h3 style="margin:18px 0 6px">실습 ④ 연결하고 내 메일로 (43~52분 · IT 승인이 되어 있을 때)</h3><div class="steps"><div class="step"><div class="step-left"><div class="step-num">1</div><div class="step-line"></div></div><div class="step-body"><h4>커넥터 화면 열기</h4><p>주소창에 <span class="mono">claude.ai/customize/connectors</span> → Microsoft 365 → 추가(Connect) → <strong>회사 또는 학교 계정</strong> 선택 → 마이크로소프트 화면에서 로그인.</p></div></div><div class="step"><div class="step-left"><div class="step-num">2</div><div class="step-line"></div></div><div class="step-body"><h4>새 대화에서 부탁</h4><p><span class="mono">어제부터 받은 메일 중 내가 답장해야 하는 것만 보낸 사람, 용건, 마감일 표로 정리해줘. 보내지는 말고.</span></p></div></div><div class="step"><div class="step-left"><div class="step-num">3</div><div class="step-line"></div></div><div class="step-body"><h4>이번 대화만 끄는 법 보여 주기</h4><p>입력창의 ＋ 버튼 → 커넥터 → Microsoft 365 스위치.</p></div></div><div class="step"><div class="step-left"><div class="step-num">4</div><div class="step-line"></div></div><div class="step-body"><h4>끊는 법 보여 주기</h4><p><span class="mono">claude.ai/customize/connectors/yours</span> → Microsoft 365 → 연결 해제(Disconnect). 실제로 끊지는 않고 버튼 위치만 확인합니다.</p></div></div></div><div class="warn">⚠️ <strong>연결이 안 되면</strong> 멈추지 말고 "회사 승인이 아직이라 오늘은 화면만 볼게요"라고 말한 뒤 자습 매뉴얼의 <a href="https://gywn000929-bot.github.io/claude-edu/manual.html#sim" target="_blank" rel="noopener"><strong>실습모드</strong></a> ①과 ③을 교육생이 직접 눌러 보게 합니다. 남는 시간은 실습 ⑤에 씁니다. 실습 ①~③으로 이미 혼자 쓰는 법은 배우셨습니다.</div><div class="warn">⚠️ <strong>화면에 실제 메일이 뜹니다.</strong> 교육생 메일함이니 강사가 보면 안 되는 메일이 있을 수 있습니다. 시작 전에 "제가 봐도 괜찮은 메일로만 해요"라고 여쭙고, 곤란하면 강사는 화면에서 눈을 돌립니다.</div><h3 style="margin:18px 0 6px">실습 ⑤ 혼자 해보기 (52~58분)</h3><p style="margin:0 0 10px">강사는 의자를 조금 뒤로 빼고 손을 무릎에 둡니다. 교육생은 <strong>한 장 요약 앞면</strong>만 보고 본인 업무 하나를 처음부터 끝까지 합니다. 물으시면 답 대신 "한 장 요약 몇 번을 보세요"라고만 합니다. 무엇을 할지 못 정하시면 아래에서 고르게 합니다.</p><div class="card-grid"><div class="card"><h4>공문·안내문 초안</h4><p>"거래처에 보낼 연말 휴무 안내문 초안 써줘. 휴무는 12월 31일부터 1월 3일까지."</p></div><div class="card"><h4>긴 글 요약</h4><p>받은 메일이나 문서를 붙여넣고 "핵심만 세 줄로, 내가 할 일은 따로."</p></div><div class="card"><h4>표 만들기</h4><p>메모를 붙여넣고 "이걸 날짜, 내용, 담당자 표로 바꿔줘."</p></div><div class="card"><h4>문장 다듬기</h4><p>내가 쓴 글을 붙여넣고 "뜻은 그대로 두고 더 정중하게."</p></div></div><div class="warn">⚠️ <strong>실제 회사 자료를 붙여넣거나 올려도 되는지는 회사 규정에 따릅니다.</strong> 확인 전에는 예시 자료나 민감하지 않은 내용으로만 연습합니다. 개인정보, 계약 금액, 인사 자료는 넣지 않습니다.</div><h3 style="margin:18px 0 6px">마무리 (58~60분)</h3><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"오늘 하신 걸 정리하면 세 가지예요. <strong>자료를 주고, 부탁하고, 마음에 안 들면 이어서 말하기.</strong> 그리고 숫자와 날짜는 원문이랑 맞춰 보기, 보내는 건 직접 하기. 이 한 장을 모니터 옆에 두시고 내일 아침에 한 번만 더 해 보세요."</p></div><div class="say"><div class="say-h">🎤 이렇게 설명하세요</div><p>"내일 아침에 뭐부터 해 보실 거예요?" (교육생이 직접 말하게 합니다. 이것이 마지막 질문입니다)</p></div><div class="section-title" style="margin-top:20px">🧯 막힐 때 쓰는 문장</div><div class="tbl-wrap"><table><thead><tr><th>상황</th><th>이렇게 말하기</th><th>그다음 할 일</th></tr></thead><tbody><tr><td>로그인이 안 됨</td><td>"제 노트북에서 직접 해 보실게요."</td><td>강의 전날에 미리 계정을 확인해 두기. 당일에 안 되면 강사 노트북에서 교육생이 직접 입력</td></tr><tr><td>커넥터 연결이 안 됨</td><td>"회사 승인이 아직 안 된 것 같아요. 화면은 연습 화면으로 보여 드릴게요."</td><td>실습모드 ①, ③을 직접 눌러 보고 실습 ⑤로</td></tr><tr><td>로그인 창이 계속 뜸</td><td>"보안 확인 절차예요. 이게 있어서 오히려 안전한 거예요."</td><td>휴대폰 Authenticator에 PC 화면의 숫자 입력</td></tr><tr><td>Claude 답이 이상함</td><td>"신입이라 가끔 엉뚱하게 알아들어요. 부탁을 더 구체적으로 바꿔 볼게요."</td><td>부탁 공식(누가, 무엇을, 어떤 모양)으로 다시 묻기</td></tr><tr><td>화면에 보여 주기 곤란한 메일이 뜸</td><td>"잠깐 다른 예시로 볼게요."</td><td>창을 바로 내리고 실습모드로 전환</td></tr><tr><td>인터넷이 끊김</td><td>"인터넷이 잠깐 끊겼네요. 그동안 인쇄물로 보안 부분을 다시 볼게요."</td><td>한 장 요약 뒷면으로 '어디까지 보이나'를 먼저 하기</td></tr><tr><td>대답할 수 없는 질문</td><td>"좋은 질문이에요. 확인해서 오늘 안에 알려 드릴게요."</td><td>질문을 메모해 두고 넘어가기</td></tr><tr><td>시간이 모자람</td><td>"나머지는 한 장 요약에 다 있으니, 마지막으로 혼자 한 번만 해 보실게요."</td><td>실습 ③을 빼고, 혼자 해보기는 지키기</td></tr><tr><td>교육생이 "어렵다"고 하심</td><td>"방금 이미 하셨어요. 자료 주고, 부탁하고, 이어서 말하기. 이게 전부예요."</td><td>실습 ①의 결과 화면을 다시 보여 드리기</td></tr></tbody></table></div><div class="section-title" style="margin-top:8px">✅ 체크리스트</div><div class="section-sub">체크한 내용은 이 브라우저에 기억됩니다.</div><div id="check-list"></div></div>
+
+  </div>
+</div>
+<script>
+{
+  const TITLES = {"home": "강사용 홈", "guide": "강의 준비하는 법", "qna": "예상 질문과 답", "refs": "공식 근거", "script": "장별 설명 대본", "drill": "설명 연습 카드", "accuracy": "정확하게 말하기", "lecture": "강의 진행안"}, LEARN = 'https://gywn000929-bot.github.io/claude-edu/manual.html';
+  const DAYN = {d1:'Day 1',d2:'Day 2',d3:'Day 3',d4:'Day 4',d5:'Day 5',d6:'Day 6',d7:'Day 7'};
+  const store = {
+    get(k,d){ try{ const v=localStorage.getItem('cm365v2.'+k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+    set(k,v){ try{ localStorage.setItem('cm365v2.'+k, JSON.stringify(v)); }catch(e){} }
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const $ = id => document.getElementById(id);
+
+
+  function goto(p){
+    if(!TITLES[p]) p = 'home';
+    document.querySelectorAll('.page').forEach(e => e.classList.toggle('active', e.id === 'page-'+p));
+    document.querySelectorAll('.nav-item').forEach(e => e.classList.toggle('active', e.dataset.page === p));
+    $('page-title').textContent = TITLES[p]; document.body.classList.remove('menu-open');
+    if(location.hash !== '#'+p) history.replaceState(null, '', '#'+p);
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('.nav-item[data-page]').forEach(e => e.addEventListener('click', () => goto(e.dataset.page)));
+  document.querySelectorAll('[data-go]').forEach(e => e.addEventListener('click', () => goto(e.dataset.go)));
+  document.querySelectorAll('[data-jump]').forEach(e => e.addEventListener('click', ev => { ev.preventDefault(); $(e.dataset.jump).scrollIntoView({behavior:'smooth'}); }));
+  $('menu-btn').addEventListener('click', () => document.body.classList.toggle('menu-open'));
+  addEventListener('hashchange', () => goto(location.hash.slice(1)));
+  // ── 체크리스트 (강의 준비 + 교육 후 첫 주) ──
+  const CHECK = [
+    ['강의 전날',['교육생에게 Claude 계정이 있는지 여쭙기. 없으면 미리 같이 만들기','IT팀에 Claude Microsoft 365 연결 승인 여부와 쓰기 기능(메일 보내기 등)이 켜져 있는지 확인 (승인이 안 되어 있어도 실습 ①~③은 가능)','실습용 예시 메일(txt), 발주서 메일 bat 예시(txt), 입고현황(csv)을 교육생 노트북으로 옮겨 두기','교육생이 쓰는 bat 파일이 있으면 당일에 열어 볼 수 있는지 미리 여쭙기','회사 자료를 Claude에 붙여넣어도 되는지 규정 확인','실습 ①~③을 강사가 교육생 역할로 직접 한 번 해 보기','한 장 요약 양면 인쇄 2부','설명 연습 카드에서 보안 카드만 소리 내어 답해 보고, 정확하게 말하기 8가지 읽기']],
+    ['강의 당일',['자리는 교육생 노트북 앞에 교육생, 나는 옆자리','교육생 노트북에서 claude.ai 로그인이 되는지 확인하기','내 노트북에 이 페이지의 강의 진행안(타이머)과 PPT 열어 두기','한 장 요약 인쇄본을 교육생 키보드 옆에 두기','시작할 때 "오늘은 직접 해 보시는 날"이라고 말하기','마우스와 키보드를 대신 잡지 않기','막히시면 10초 기다리기','실습 ⑤ 혼자 해보기 6분 꼭 지키기','내일 아침에 할 한 가지를 교육생이 직접 말하게 하기']],
+    ['교육 후 첫 주 (혼자 하기)',['한 장 요약만 보고 새 대화에서 메일 정리 한 번','답장 초안 받아서 내가 고쳐 보내기 한 번','파일 하나 올려서 요약 부탁해 보기','(승인 후) 커넥터 화면에서 Microsoft 365 연결','"보내지는 말고"를 붙여 내 메일 정리 부탁해 보기','필요 없는 대화 기록 지우기']]
+  ];
+  const checked = store.get('check5', {});
+  $('check-list').innerHTML = CHECK.map((d,di) => `<div class="check-day"><div class="day-badge">${esc(d[0])}</div><div class="day-body">${d[1].map((t,ti) => { const id='c'+di+'_'+ti; return `<label class="ci"><input type="checkbox" id="${id}"${checked[id]?' checked':''}> ${esc(t)}</label>`; }).join('')}</div></div>`).join('');
+  $('check-list').addEventListener('change', e => { if(e.target.type !== 'checkbox') return; checked[e.target.id] = e.target.checked; store.set('check5', checked); });
+
+  // ── 강의 타이머 ──
+  const SEG = [[0,4,'시작 · 로그인, 새 대화 열기'],[4,14,'실습 ① 메일 정리와 답장 초안'],[14,29,'실습 ② bat 파일 이해하기'],[29,35,'실습 ③ 파일 올려서 물어보기'],[35,43,'설명 8분: 연결하면 달라지는 것 (PPT 5~8)'],[43,52,'실습 ④ 연결하고 내 메일로'],[52,58,'실습 ⑤ 혼자 해보기 (말하지 않기)'],[58,60,'마무리: 내일 아침에 할 한 가지']];
+  let tStart = null, tAcc = 0, tInt = null;
+  const rows = [...document.querySelectorAll('tr[data-seg]')];
+  function tick(){
+    const ms = tAcc + (tStart ? Date.now() - tStart : 0); const min = ms / 60000;
+    const mm = String(Math.floor(ms/60000)).padStart(2,'0'), ss = String(Math.floor(ms/1000)%60).padStart(2,'0');
+    $('t-clock').textContent = mm + ':' + ss;
+    const i = SEG.findIndex(s => min < s[1]);
+    if(!tStart && !tAcc){ rows.forEach(r => r.classList.remove('now')); return; }
+    if(i < 0){ $('t-seg').innerHTML = '⏰ 60분이 지났습니다. 마무리하세요.'; rows.forEach(r => r.classList.remove('now')); $('t-fill').style.width = '100%'; return; }
+    const left = Math.ceil(SEG[i][1] - min);
+    $('t-seg').innerHTML = `지금: <b>${esc(SEG[i][2])}</b><br><span style="opacity:.85">이 순서 남은 시간 약 ${left}분</span>`;
+    rows.forEach((r,ri) => r.classList.toggle('now', ri === i));
+    $('t-fill').style.width = Math.min(100, min/60*100) + '%';
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-copyel]'); if(!b) return; const el = $(b.dataset.copyel); if(!el) return; const txt = el.textContent; const done = () => { b.textContent = '복사됨 ✓'; setTimeout(() => b.textContent = '복사', 1500); }; const fb = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); done(); } catch(_){ b.textContent = '선택됨: Ctrl+C'; } }; if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fb); else fb(); });
+  $('t-start').addEventListener('click', () => {
+    if(tStart){ tAcc += Date.now() - tStart; tStart = null; clearInterval(tInt); $('t-start').textContent = '▶ 이어서'; }
+    else { tStart = Date.now(); tInt = setInterval(tick, 1000); $('t-start').textContent = '⏸ 일시정지'; }
+    tick();
+  });
+  $('t-reset').addEventListener('click', () => { tStart = null; tAcc = 0; clearInterval(tInt); $('t-start').textContent = '▶ 강의 시작'; $('t-fill').style.width = '0'; $('t-seg').textContent = '▶ 강의 시작을 누르면 지금 할 순서를 알려 줍니다'; tick(); });
+
+
+  // ── 안 보고 설명하기 ──
+  const TB = [
+    ['d1','"계정·클라우드가 뭐예요?"','힌트: 출입증 / 은행 / 봉투 라벨'],
+    ['d2','"마이크로소프트 365가 뭐예요?"','힌트: 회사 건물, 우편함+달력, 내 서랍, 회의실. 회사 OneDrive ≠ 개인'],
+    ['d3','"Claude가 뭐예요? 믿어도 돼요?"','힌트: 똑똑한 신입 비서, 결과는 초안, 숫자·날짜 확인'],
+    ['d4','"연결하면 내 개인 정보도 털려?"','힌트: "안 털린다"가 아니라 "범위". 열쇠=내 출입증 범위, 비밀번호 안 넘김, 연결 안 한 개인 메일은 길이 없음, 대화 기록엔 남음, 언제든 해제'],
+    ['d4','"그럼 Claude가 맘대로 메일 보내?"','힌트: 보내는 기능은 있음, 기본은 보내기 전 확인, 회사가 차단 가능, "보내지는 말고 초안만"'],
+    ['d5','"내일 아침에 뭐라고 시키면 돼?"','힌트: 어디서+무엇을+모양+주의. 예) 어제 메일 중 답장할 것만 표로, 보내지는 말고'],
+    ['d6','"답에 # ** 이런 기호는 뭐야?"','힌트: 마크다운 = 서식 표시. 필요하면 "워드로 줘"'],
+    ['d7','"GitHub이 뭐야? main은 또 뭐고?"','힌트: 수정 이력이 남는 서류철 보관소, 저장소 = 바인더, main = 결재 완료 원본. 무료 웹페이지는 공개라 회사 자료 금지']
+  ];
+  const tb = store.get('tb', {});
+  function renderTb(){
+    $('tb-list').innerHTML = TB.map((x,i) => `<label class="tb${tb[i]?' ok':''}"><input type="checkbox" data-tb="${i}"${tb[i]?' checked':''}><div><div class="tq">${esc(x[1])}</div><div class="th">${esc(x[2])} · <a href="${LEARN}#${x[0]}" target="_blank" rel="noopener">${DAYN[x[0]]} 다시 보기</a></div></div></label>`).join('');
+    const n = TB.filter((x,i) => tb[i]).length;
+    $('tb-score').textContent = n === TB.length ? '🎉 8/8 · 강의 준비 끝! 교육생에게 자신 있게 설명하세요.' : `${n} / ${TB.length} 설명 가능`;
+  }
+  $('tb-list').addEventListener('change', e => { const i = e.target.dataset.tb; if(i === undefined) return; tb[i] = e.target.checked; store.set('tb', tb); renderTb(); });
+  renderTb();
+
+
+  // ── 설명 연습 카드 (v3) ──
+  const DR = [
+    ['d1','Day 1','"계정이 뭐예요? 왜 로그인을 해야 돼요?"','출입증',
+     '계정은 출입증이에요. 서비스가 지금 들어온 사람이 누구인지 알아야 그 사람 것만 보여줄 수 있어서 로그인을 해요.',
+     ['회사 메일 주소가 출입증 번호, 비밀번호가 본인 확인','출입증마다 갈 수 있는 층이 다르듯 계정마다 볼 수 있는 자료가 다름','이게 나중에 Claude 보안 얘기의 바탕'],
+     '2단계 인증은 왜 해요?','비밀번호가 새어 나가도 휴대폰이 없으면 못 들어오게 하는 두 번째 자물쇠예요.'],
+    ['d1','Day 1','"클라우드가 뭐예요?"','은행',
+     '파일을 내 PC가 아니라 인터넷 너머 창고에 맡겨 두는 거예요. 은행에 돈을 맡기면 어느 지점에서나 찾을 수 있는 것과 같아요.',
+     ['다른 PC·휴대폰에서도 같은 파일','PC가 고장 나도 파일은 남음','첨부 대신 링크로 공유'],
+     '남의 창고에 두면 위험하지 않아요?','회사가 마이크로소프트와 계약한 업무용 창고이고, 회사 계정 로그인이 있어야 열려요. 노트북을 잃어버려도 파일은 남는다는 장점도 있어요.'],
+    ['d2','Day 2','"마이크로소프트 365가 뭐예요?"','회사 건물',
+     '메일, 일정, 파일, 팀 대화가 한 건물에 모인 회사용 서비스예요. 회사 계정이라는 출입증 하나로 모든 방에 들어가요.',
+     ['Outlook = 우편함 + 탁상 달력','OneDrive = 내 책상 서랍','Teams = 회의실, SharePoint = 부서 공용 캐비닛'],
+     '오피스(워드·엑셀)랑은 뭐가 달라요?','오피스는 M365 안에 들어 있는 일부예요. M365가 더 큰 묶음이에요.'],
+    ['d2','Day 2','"회사 OneDrive랑 개인 OneDrive가 달라요?"','이름만 같은 다른 서랍',
+     '이름만 같고 완전히 다른 서랍이에요. 회사 계정으로 들어가는 건 회사 서랍, 개인 계정으로 들어가는 건 집 서랍이에요.',
+     ['파일 탐색기에서 "OneDrive - 회사이름"과 "OneDrive - Personal"로 구분','업무 파일은 회사 서랍에만','회사 계정을 연결한 Claude가 찾는 곳도 회사 서랍'],
+     '어느 쪽인지 어떻게 알아요?','로그인한 이메일 주소의 @ 뒤를 보면 돼요. 회사 주소면 회사 서랍이에요.'],
+    ['d2','Day 2','"왜 굳이 회사 계정으로 Claude를 써요?"','서류를 집에 가져가느냐, 회사 안에서 보느냐',
+     '개인 계정에 회사 파일을 올리면 서류를 집에 가져가는 것과 같아요. 회사 계정으로 연결하면 서류는 회사에 두고, 비서가 회사 안에서 찾아봐요.',
+     ['내 권한만큼만 보임','회사 로그인 규칙(2단계 인증)이 그대로 적용','IT 관리자가 승인하고, 기능을 제한하거나 끊을 수 있음'],
+     '그럼 회사 계정이면 안전한 거예요?','절대 안전하다는 뜻은 아니에요. 회사가 통제할 수 있는 범위 안에 있다는 뜻이에요.'],
+    ['d3','Day 3','"Claude가 뭐예요?"','똑똑한 신입 비서',
+     '말로 부탁하면 읽고, 정리하고, 써 주는 AI예요. 책을 엄청 많이 읽은 똑똑한 신입사원이라고 보시면 돼요.',
+     ['요약, 초안 쓰기, 표 정리를 잘함','우리 회사 사정은 알려 주지 않으면 모름','가끔 그럴듯하게 틀림 → 결재는 사람이'],
+     '왜 틀려요? 컴퓨터인데.','정답을 찾아오는 게 아니라 자연스러운 문장을 만들어 내는 방식이라서, 모르는 것도 그럴듯하게 쓸 수 있어요. 그래서 숫자·날짜·이름은 원문이랑 맞춰 봐요.'],
+    ['d3','Day 3','"부탁은 어떻게 해야 잘 알아들어요?"','신입에게 일 시키듯',
+     '어디서, 무엇을, 어떤 모양으로, 주의할 점. 이 네 조각을 넣으면 돼요.',
+     ['예: 지난주 메일에서 · 예산 건만 · 표로 · 보내지는 말고','마음에 안 들면 처음부터 다시 쓰지 말고 "더 짧게", "표로"라고 이어서 말하기','존댓말·반말 상관없음'],
+     '어제 한 얘기를 기억해요?','같은 대화방 안에서는 이어서 봐요. 새 채팅을 열면 기본적으로 처음부터예요.'],
+    ['d4','Day 4 · 최우선','"커넥터가 뭐예요?"','비서에게 맡기는 열쇠',
+     'Claude와 회사 마이크로소프트 365를 이어 주는 연결이에요. 비서한테 사무실 열쇠를 맡기는 것과 같아요.',
+     ['열쇠는 내 출입증과 똑같은 문만 열림','미리 다 읽어 두는 게 아니라 부탁받은 그때 찾음','언제든 돌려받을 수 있음(연결 해제)'],
+     '연결 안 하면 Claude는 메일을 못 봐요?','네. 연결하지 않으면 제가 복사해서 붙여 주거나 파일을 올려 준 것만 볼 수 있어요.'],
+    ['d4','Day 4 · 최우선','"연결하면 내 개인 정보도 털리는 거 아니야?"','"안 털린다"가 아니라 "범위"',
+     'Claude가 닿는 범위는 연결해 준 회사 계정의 제 권한까지예요. 연결하지 않은 개인 메일이나 카톡은 닿을 길이 없어요.',
+     ['위임 권한: 내가 볼 수 있는 것만 Claude도 봄','마이크로소프트 계정은 한 번에 하나만 연결','반대로 회사 계정 안에서 내가 열 수 있는 건 전부 대상','"절대 안전"이라고는 말하지 않기'],
+     '그럼 회사 메일에 있는 내 개인적인 내용은?','그건 회사 계정 안에 있으니까 볼 수 있어요. 민감한 내용이 걱정되면 그 대화에서는 커넥터를 꺼 두거나, 찾을 범위를 좁혀서 부탁하면 돼요.'],
+    ['d4','Day 4 · 최우선','"Claude한테 내 비밀번호를 알려 주는 거야?"','호텔 카드키',
+     '아니요. 비밀번호는 마이크로소프트 화면에만 입력하고, Claude는 허가증만 받아요. 마스터키가 아니라 제 방만 열리는 카드키예요.',
+     ['로그인 창 주소가 마이크로소프트인지 확인','허가증은 언제든 무효로 만들 수 있음','90일 안 쓰면 다시 로그인(회사가 기간을 바꿀 수 있음)'],
+     '끊으려면 비밀번호를 바꿔야 해요?','아니요. 커넥터 화면에서 연결 해제만 누르면 돼요. 허가증만 못 쓰게 되는 거라 비밀번호는 그대로예요.'],
+    ['d4','Day 4 · 최우선','"다른 직원 메일도 볼 수 있어?"','기준은 내 권한',
+     '제가 원래 못 여는 건 Claude도 못 열어요. 권한을 확인하는 문지기는 Claude가 아니라 마이크로소프트예요.',
+     ['다른 직원의 비공개 메일·파일은 안 됨','나에게 공유된 파일, 권한 받은 공유 메일함은 됨','전 직원 공개 문서도 됨(나도 열 수 있으니까)'],
+     '팀장님이 나한테 공유한 폴더는?','제가 열 수 있으니까 Claude도 찾을 수 있어요.'],
+    ['d4','Day 4 · 최우선','"Claude가 내 메일이랑 파일을 저장해 둬?"','통째로 복사하지 않지만 대화에는 남는다',
+     '메일함을 통째로 복사해 두지는 않아요. 물어볼 때 필요한 것만 가져와요. 다만 가져온 내용은 그 대화 기록에 남아요.',
+     ['필요 없는 대화는 지우기','채팅을 공유하면 그 안의 내용도 같이 보임','파일 작업을 시키면 사본이 만들어지는 경우도 있음'],
+     '대화는 어떻게 지워요?','왼쪽 대화 목록에서 대화 이름 옆 메뉴를 눌러 삭제해요.'],
+    ['d4','Day 4 · 최우선','"Claude가 맘대로 메일을 보내면 어떡해?"','보내기 전 확인, 그리고 "보내지는 말고"',
+     '보내는 기능은 있는데, 기본은 보내기 전에 확인 창이 떠요. 회사가 그 기능을 아예 막아 둘 수도 있어요.',
+     ['찾기·읽기는 바로, 보내기·만들기·바꾸기·지우기는 확인','관리자가 기능마다 항상 허용 / 항상 확인 / 차단을 정함','제일 확실한 건 부탁에 "보내지는 말고 초안만" 붙이기'],
+     '일정도 맘대로 바꿀 수 있어요?','일정 만들기·고치기 기능도 있어요. 메일과 똑같이 실행 전에 확인을 받고, 회사가 막아 둘 수 있어요.'],
+    ['d4','Day 4 · 최우선','"그래서 결국 안전해, 안 안전해?"','통제할 수 있는 구조',
+     '절대 안전하다고는 못 해요. 대신 회사가 통제할 수 있는 구조예요.',
+     ['비밀번호를 넘기지 않음','IT 관리자가 승인해야 쓸 수 있고 언제든 회수 가능','내 권한 범위까지만','보내기 전 확인, 언제든 연결 해제'],
+     '그럼 뭘 조심하면 돼요?','세 가지요. 필요 없는 대화는 지우고, 채팅 공유는 신중하게 하고, 숫자·날짜는 원문으로 확인하는 거예요.'],
+    ['d5','Day 5','"자동화라는 게 뭘 자동으로 해 준다는 거야?"','찾고 · 모으고 · 정리하고 · 초안',
+     '버튼 하나로 다 끝나는 게 아니라, 찾고 모으고 정리하고 초안 쓰는 일을 말 한마디로 맡기는 거예요.',
+     ['아침 메일 중 답장할 것만 표로','회의 전 관련 메일·파일 모아 한 장으로','보내기·확정 같은 결재는 사람이'],
+     '내일 아침에 뭐라고 시키면 돼?','"어제부터 받은 메일 중 내가 답장해야 하는 것만 보낸 사람, 용건, 마감일 표로 정리해줘. 보내지는 말고."'],
+    ['d6','Day 6 · 질문 대비','"답을 붙여 넣었더니 #이랑 **가 보여. 이게 뭐야?"','교정 부호',
+     '마크다운이라는 서식 표시예요. #은 제목, **는 굵게라는 뜻이에요. 깔끔한 문서가 필요하면 "워드 파일로 줘"라고 하면 돼요.',
+     ['md 파일 = 글자와 기호만 든 가벼운 메모','Claude 화면은 기호를 꾸며서 보여 줘서 평소엔 안 보임','메모장처럼 꾸며 주지 않는 곳에서만 기호가 드러남'],
+     'md 파일은 뭘로 열어요?','메모장으로도 열려요. 기호가 그대로 보일 뿐이에요.'],
+    ['d6','Day 6 · 질문 대비','"아티팩트가 뭐야?"','옆 화이트보드의 완성품',
+     'Claude가 대화 옆 창에 따로 만들어 주는 완성품이에요. 문서, 표, 웹페이지 같은 거요. 고치면 새 버전으로 바뀌어요.',
+     ['고치면 새 버전으로 바뀜','처음엔 만든 사람만 볼 수 있음','공유하려면 공유 설정을 따로 함'],
+     'HTML은 또 뭐예요?','브라우저가 화면으로 그려 주는 웹페이지 파일이에요. 더블클릭하면 엣지나 크롬으로 열려요.'],
+    ['d7','Day 7 · 질문 대비','"GitHub이 뭐야?"','수정 이력이 남는 서류철 보관소',
+     '고칠 때마다 누가 언제 뭘 바꿨는지 기록이 남는 온라인 파일 보관소예요. "최종, 진짜최종" 파일이 여러 개 생기는 대신 파일 하나에 기록이 쌓여요.',
+     ['저장소(repository) = 프로젝트 하나의 바인더','커밋(commit) = 저장하면서 남기는 한 줄 메모 도장','원래 개발자용이지만 문서·웹페이지에도 씀'],
+     '저장소랑 폴더는 뭐가 달라요?','폴더에 수정 기록이 붙은 거예요. 언제든 예전 상태로 되돌릴 수 있다는 점이 달라요.'],
+    ['d7','Day 7 · 질문 대비','"main이 뭐야?"','결재 완료된 원본',
+     '저장소의 원본 줄기 이름이에요. 결재 완료된 원본 서류철이라고 보시면 돼요.',
+     ['브랜치 = 원본을 복사해 따로 고쳐 보는 사본','사본을 원본에 합쳐 달라는 요청 = 풀 리퀘스트(PR)','Pages 설정의 "Branch: main"은 "원본 줄기의 파일을 게시하라"는 뜻'],
+     '"페이지의 메인"은요?','보통 둘 중 하나예요. 게시할 줄기인 main 브랜치이거나, 사이트 첫 화면 파일인 index.html이에요. main은 어느 서류철인지, index.html은 그 서류철의 첫 장이에요.'],
+    ['d7','Day 7 · 질문 대비','"GitHub에 회사 자료 올려도 돼?"','로비 게시판',
+     '안 돼요. 무료 계정으로 웹페이지를 올리려면 공개 저장소여야 해서 인터넷의 누구나 볼 수 있어요.',
+     ['GitHub Pages = 저장소의 HTML을 웹사이트로 게시하는 기능','무료 계정은 공개 저장소에서만 가능','회사 자료는 회사 OneDrive·Teams로 공유'],
+     '그럼 이 교육 자료는 어디 있어요?','회사 정보나 개인정보가 없는 일반 교육 내용이라 공개 페이지에 있어요. 예시는 모두 꾸며 낸 거예요.']
+  ];
+  const drS = store.get('drill', {}), drOpen = {};
+  let drF = 'all';
+  const DRL = ['😵 막힘','🙂 대충 됨','😎 술술'];
+  function renderDrill(){
+    const cnt = [0,1,2].map(v => DR.filter((x,i) => drS[i] === v).length);
+    const todo = DR.length - cnt[0] - cnt[1] - cnt[2];
+    const fs = [['all','전체 '+DR.length],['d4','🔥 보안만'],['todo','안 해 본 것 '+todo],['weak','막힘·대충 '+(cnt[0]+cnt[1])]];
+    $('dr-filter').innerHTML = fs.map(f => `<button type="button" class="filter-btn${f[0]===drF?' active':''}" data-f="${f[0]}">${esc(f[1])}</button>`).join('') + `<span class="dr-count">술술 ${cnt[2]} / ${DR.length}${cnt[2]===DR.length?' · 🎉 준비 끝!':''}</span>`;
+    const rows = DR.map((x,i) => [x,i]).filter(([x,i]) => drF==='all' || (drF==='d4' && x[0]==='d4') || (drF==='todo' && drS[i]===undefined) || (drF==='weak' && (drS[i]===0 || drS[i]===1)));
+    $('dr-list').innerHTML = rows.length ? rows.map(([x,i]) => {
+      const s = drS[i];
+      let h = `<div class="dr-card${s!==undefined?' s'+s:''}"><div class="dr-day">${esc(x[1])}</div><div class="dr-q">${esc(x[2])}</div>`;
+      if(!drOpen[i]) h += `<div class="dr-hint">먼저 소리 내어 30초 답해 보세요.${s!==undefined?' · 지난번: '+DRL[s]:''}</div><button type="button" class="next-btn" data-open="${i}">모범 답 보기</button> <button type="button" class="next-btn ghost" data-hint="${i}">힌트만</button><span class="dr-hint" id="dr-h${i}" style="margin-left:10px"></span>`;
+      else h += `<div class="dr-ans"><div class="one">🎤 ${esc(x[4])}</div><div class="lab2">덧붙이면 좋은 것</div><ul>${x[5].map(t => `<li>${esc(t)}</li>`).join('')}</ul><div class="lab2">꼬리 질문</div><div class="fu"><b>Q. ${esc(x[6])}</b><br>${esc(x[7])}</div><div class="dr-rate"><span>내 답은?</span>${DRL.map((l,v) => `<button type="button" data-rate="${i}" data-v="${v}"${s===v?' class="on"':''}>${l}</button>`).join('')}<a href="${LEARN}#${x[0]}" target="_blank" rel="noopener">📖 ${DAYN[x[0]]} 다시 보기</a></div></div>`;
+      return h + '</div>';
+    }).join('') : '<div class="note">✅ 여기에 해당하는 카드가 없습니다. 다른 버튼을 눌러 보세요.</div>';
+  }
+  $('dr-filter').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; drF = b.dataset.f; renderDrill(); });
+  $('dr-list').addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    if(b.dataset.open !== undefined){ drOpen[b.dataset.open] = true; renderDrill(); }
+    else if(b.dataset.hint !== undefined){ $('dr-h'+b.dataset.hint).textContent = '힌트: ' + DR[b.dataset.hint][3]; }
+    else if(b.dataset.rate !== undefined){ drS[b.dataset.rate] = +b.dataset.v; store.set('drill', drS); renderDrill(); }
+  });
+  renderDrill();
+
+
+  goto(location.hash.slice(1) || 'home');
+}
+
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+</body>
+</html>
